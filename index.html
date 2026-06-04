@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0A0A" />
+<meta name="description" content="Roland & Miga Agency Command Center — every skill that runs the agency, in one place." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="R&M Center" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>R&amp;M — Agency Command Center</title>
+<style>
+  :root{
+    --green:#A4E83C; --green-bright:#B8F040; --green-deep:#7DB81F;
+    --teal:#2DD8E0; --teal-bright:#5BE5EC; --teal-deep:#0F8C9C; --sub-teal:#5BC4D8;
+    --chrome:#E8E8E8; --chrome-mid:#A8A8A8; --chrome-dark:#5A5A5A;
+    --green-soft:rgba(164,232,60,.12); --teal-soft:rgba(45,216,224,.12);
+    --radius:14px;
+    --shadow:0 14px 40px rgba(0,0,0,.55);
+    --mono:"Cascadia Code",Consolas,"SF Mono",monospace;
+    --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  }
+  html[data-theme="dark"]{
+    --bg:#0A0A0A; --panel:#0F0F0F; --card:#141414; --card-2:#181818;
+    --line:#1E1E1E; --line-2:#2a2a2a;
+    --text:#F8F8F8; --body:#C8C8C8; --muted:#7A7A7A; --muted-2:#555;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f5f2; --panel:#ffffff; --card:#ffffff; --card-2:#f7f9f3;
+    --line:#e3e6df; --line-2:#d4d9cc;
+    --text:#11150d; --body:#3a4233; --muted:#6c7a63; --muted-2:#9aa691;
+    --chrome:#3a3a3a; --chrome-mid:#5A5A5A; --green-deep:#5f9216; --teal-deep:#0c6f7c;
+    --shadow:0 14px 40px rgba(40,60,20,.14);
+    --green-soft:rgba(125,184,31,.15); --teal-soft:rgba(15,140,156,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 520px at 88% -8%, var(--teal-soft), transparent 55%),
+      radial-gradient(900px 480px at 5% 0%, var(--green-soft), transparent 50%),
+      var(--bg);
+    color:var(--text);font-family:var(--sans);line-height:1.5;min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green)}
+  .wrap{max-width:1320px;margin:0 auto;padding:24px 22px 90px}
+  ::selection{background:var(--green);color:#04130a}
+
+  /* ============ HEADER ============ */
+  header.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .brandmark{width:58px;height:58px;border-radius:13px;flex:0 0 auto;background:#000;box-shadow:0 6px 22px rgba(45,216,224,.25),0 0 0 1px var(--line-2);overflow:hidden}
+  .brandmark svg{width:100%;height:100%;display:block}
+  .title h1{margin:0;font-size:21px;letter-spacing:.3px;font-weight:900}
+  .title .word{background:linear-gradient(180deg,#fff,#c0c0c0 55%,#7a7a7a 56%,#e8e8e8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  html[data-theme="light"] .title .word{-webkit-text-fill-color:initial;color:var(--text);background:none}
+  .title p{margin:3px 0 0;color:var(--sub-teal);font-size:11.5px;text-transform:uppercase;letter-spacing:4px;font-weight:700}
+  .spacer{flex:1}
+  .hbtns{display:flex;gap:8px;align-items:center}
+  .icobtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+  .icobtn:hover{border-color:var(--green-deep);color:var(--green);background:var(--card)}
+  .stat{text-align:center;padding:5px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+  .stat b{display:block;font-size:19px;color:var(--green);font-weight:800}
+  .stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+
+  /* ============ TOOLBAR ============ */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .search{flex:1;min-width:240px;position:relative}
+  .search input{width:100%;padding:13px 92px 13px 44px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:15px;outline:none;font-family:var(--sans)}
+  .search input:focus{border-color:var(--green-deep);box-shadow:0 0 0 3px var(--green-soft)}
+  .search>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.7}
+  .search .kbd-hint{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:4px}
+  .kbd{font-family:var(--mono);background:var(--card-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:2px 6px;font-size:11px;color:var(--muted)}
+  .btn{padding:12px 15px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap;font-family:var(--sans);display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{border-color:var(--green-deep);background:var(--card)}
+  .btn.primary{background:linear-gradient(135deg,var(--green),var(--green-deep));color:#04130a;font-weight:800;border:none}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.teal{background:linear-gradient(135deg,var(--teal),var(--teal-deep));color:#021416;font-weight:800;border:none}
+
+  /* ============ CHIPS ============ */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:7px}
+  .chip .dot{width:9px;height:9px;border-radius:50%;background:var(--ico,var(--green))}
+  .chip:hover{color:var(--text);border-color:var(--line-2)}
+  .chip.active{background:var(--card);border-color:var(--green-deep);color:var(--text)}
+  .chip.active .dot{box-shadow:0 0 0 3px var(--green-soft)}
+
+  /* ============ RAILS (recents / favourites) ============ */
+  .rail{margin-bottom:22px;animation:fade .3s ease}
+  .rail-head{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:9px;font-weight:700}
+  .rail-row{display:flex;gap:9px;flex-wrap:wrap}
+  .pill{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:11px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:13.5px;transition:.15s;color:var(--text)}
+  .pill:hover{border-color:var(--green-deep);transform:translateY(-1px);background:var(--card)}
+  .pill .pdot{width:8px;height:8px;border-radius:50%;background:var(--ico)}
+  .pill .star{color:var(--green);font-size:12px}
+
+  /* ============ STAGE SECTIONS ============ */
+  .stage{margin-bottom:32px;scroll-margin-top:16px;animation:fade .35s ease}
+  .stage-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+  .stage-num{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#06120a;background:var(--ico);flex:0 0 auto;box-shadow:0 4px 14px color-mix(in srgb,var(--ico) 40%,transparent)}
+  .stage-head h2{margin:0;font-size:18px;font-weight:800}
+  .stage-head p{margin:1px 0 0;color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+
+  /* ============ CARD ============ */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px 13px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ico,var(--green));opacity:.85}
+  .card:hover{transform:translateY(-3px);border-color:var(--green-deep);box-shadow:var(--shadow)}
+  .card .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-left:5px}
+  .card .tag{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+  .card h3{margin:5px 0 0;font-size:16px;font-weight:800;padding-left:5px;display:flex;align-items:center;gap:8px}
+  .card .desc{font-size:13.5px;color:var(--body);margin:9px 0 0;padding-left:5px}
+  .fav{flex:0 0 auto;background:none;border:none;cursor:pointer;font-size:17px;color:var(--muted-2);transition:.15s;line-height:1;padding:0}
+  .fav:hover{color:var(--green);transform:scale(1.18)}
+  .fav.on{color:var(--green)}
+  .card .more{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2);padding-left:5px;display:none;animation:fade .25s ease}
+  .card.open .more{display:block}
+  .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--green);margin:0 0 5px;font-weight:700}
+  .lbl.t{color:var(--teal)}
+  .more .when{font-size:13px;color:var(--body);margin:0 0 12px}
+  .produces{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .ptag{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--teal-soft);border:1px solid var(--teal-deep);color:var(--teal)}
+  .trigger{display:flex;gap:8px;align-items:stretch;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:7px}
+  .trigger code{flex:1;font-size:12.5px;color:var(--text);font-family:var(--mono);align-self:center;word-break:break-word}
+  .trigger code .var{color:var(--teal);font-style:normal;background:var(--teal-soft);padding:0 4px;border-radius:4px}
+  .copy{flex:0 0 auto;border:1px solid var(--line-2);background:var(--card-2);color:var(--body);border-radius:7px;padding:5px 11px;font-size:11px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+  .copy:hover{color:var(--green);border-color:var(--green-deep)}
+  .copy.done{color:#04130a;background:var(--green);border-color:var(--green)}
+  .varbox{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+  .varbox label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+  .varbox input{background:var(--bg);border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;color:var(--text);font-size:12.5px;width:130px;font-family:var(--sans)}
+  .varbox input:focus{outline:none;border-color:var(--teal-deep)}
+  .relrow{margin-top:4px;font-size:12px;color:var(--muted)}
+  .rellink{color:var(--teal);cursor:pointer;text-decoration:underline dotted}
+  .expand-hint{color:var(--muted-2);font-size:11px;transition:.2s}
+
+  .empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px}
+
+  /* ============ OVERLAYS ============ */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:60px 20px 20px;z-index:60}
+  .overlay.show{display:flex}
+  html[data-theme="light"] .overlay{background:rgba(20,30,10,.4)}
+  .modal{background:var(--panel);border:1px solid var(--line-2);border-radius:18px;max-width:580px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:86vh;overflow:auto;animation:pop .2s ease}
+  .modal h2{margin:0 0 3px;font-size:19px}
+  .modal p.sub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+  .modal .close{float:right;border:none;background:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
+
+  /* command palette */
+  .cmd{max-width:620px;padding:0;overflow:hidden}
+  .cmd input{width:100%;padding:18px 20px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font-size:17px;outline:none;font-family:var(--sans)}
+  .cmd-list{max-height:54vh;overflow:auto;padding:7px}
+  .cmd-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;cursor:pointer;font-size:14.5px}
+  .cmd-item .ci-dot{width:9px;height:9px;border-radius:50%;background:var(--ico,var(--green));flex:0 0 auto}
+  .cmd-item .ci-sub{color:var(--muted);font-size:12px;margin-left:auto}
+  .cmd-item.sel{background:var(--green-soft)}
+  .cmd-item.sel .ci-sub{color:var(--green)}
+  .cmd-foot{padding:9px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap}
+
+  /* picker */
+  .q{font-size:12px;color:var(--muted);margin:16px 0 9px;text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+  .opt{display:block;width:100%;text-align:left;padding:13px 15px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14.5px;cursor:pointer;margin-bottom:9px;transition:.15s;font-family:var(--sans)}
+  .opt:hover{border-color:var(--green-deep);background:var(--card);transform:translateX(3px)}
+  .answer{background:var(--green-soft);border:1px solid var(--green-deep);border-radius:12px;padding:16px;margin-top:6px}
+  .answer h4{margin:0 0 5px;font-size:16px}
+  .answer p{margin:0 0 12px;font-size:13.5px;color:var(--body)}
+
+  /* tools */
+  .tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{padding:9px 13px;border:none;background:none;color:var(--muted);font-size:13.5px;cursor:pointer;border-bottom:2px solid transparent;font-family:var(--sans)}
+  .tab.active{color:var(--green);border-color:var(--green)}
+  .tool-pane{display:none}
+  .tool-pane.active{display:block;animation:fade .25s ease}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:12.5px;color:var(--body);margin-bottom:5px}
+  .field input,.field select{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font-size:14.5px;font-family:var(--sans)}
+  .field input:focus{outline:none;border-color:var(--green-deep)}
+  .field .hint{font-size:11px;color:var(--muted);margin-top:3px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .result{background:var(--bg);border:1px solid var(--line-2);border-radius:13px;padding:16px;margin-top:8px}
+  .bignum{font-size:34px;font-weight:900;color:var(--green);line-height:1.1}
+  .bignum.teal{color:var(--teal)}
+  .result .sub2{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .rowstat{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .rowstat:last-child{border:none}
+  .rowstat b{color:var(--text)}
+  .attn-add{display:flex;gap:8px;margin-bottom:12px}
+  .attn-add input{flex:1}
+  .attn-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+  .attn-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);flex:0 0 auto}
+  .attn-item span{flex:1;font-size:14px}
+  .attn-item.done span{text-decoration:line-through;color:var(--muted)}
+  .attn-item .del{background:none;border:none;color:var(--muted-2);cursor:pointer;font-size:16px}
+  .attn-item .del:hover{color:#ff6b6b}
+
+  /* toast */
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--green);color:#04130a;padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;box-shadow:var(--shadow);z-index:99;transition:transform .25s ease;pointer-events:none}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+
+  /* onboarding */
+  .onboard{background:linear-gradient(135deg,var(--green-soft),var(--teal-soft));border:1px solid var(--green-deep);border-radius:14px;padding:15px 18px;margin-bottom:20px;display:flex;align-items:center;gap:16px;animation:fade .4s ease}
+  .onboard .ob-txt{flex:1;font-size:13.5px;color:var(--body)}
+  .onboard b{color:var(--text)}
+  .onboard .ob-x{background:var(--panel);border:1px solid var(--line-2);color:var(--muted);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12px;font-family:var(--sans)}
+
+  /* KPI strip */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-bottom:22px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px;position:relative;cursor:pointer;transition:.15s;overflow:hidden}
+  .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ico,var(--green))}
+  .kpi:hover{border-color:var(--ico);transform:translateY(-2px)}
+  .kpi .k-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700}
+  .kpi .k-val{font-size:25px;font-weight:900;color:var(--ico,var(--green));line-height:1.15;margin-top:3px}
+  .kpi .k-edit{position:absolute;right:10px;top:10px;color:var(--muted-2);font-size:11px;opacity:0;transition:.15s}
+  .kpi:hover .k-edit{opacity:1}
+  .kpi input{width:100%;background:var(--bg);border:1px solid var(--ico);border-radius:7px;color:var(--text);font-size:20px;font-weight:800;padding:3px 6px;font-family:var(--sans);margin-top:2px}
+  .kpi input:focus{outline:none}
+  .kpi.action{display:flex;align-items:center;justify-content:center;gap:8px;border-style:dashed;color:var(--muted);font-size:13px;font-weight:700}
+  .kpi.action:hover{color:var(--teal);border-color:var(--teal-deep)}
+  .kpi.action:before{display:none}
+  /* voice listening */
+  .icobtn.listening{color:#fff;background:linear-gradient(135deg,var(--green),var(--teal));border-color:transparent;animation:pulse 1.1s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(45,216,224,.5)}50%{box-shadow:0 0 0 7px rgba(45,216,224,0)}}
+  .voice-banner{display:none;align-items:center;gap:12px;background:var(--teal-soft);border:1px solid var(--teal-deep);border-radius:12px;padding:11px 16px;margin-bottom:18px;font-size:14px;color:var(--text)}
+  .voice-banner.show{display:flex;animation:fade .3s ease}
+  .voice-banner .vb-dot{width:11px;height:11px;border-radius:50%;background:var(--teal);animation:pulse 1.1s infinite}
+  .voice-banner b{color:var(--teal)}
+  /* CSV importer */
+  .drop{border:2px dashed var(--line-2);border-radius:13px;padding:26px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s;margin-bottom:14px}
+  .drop:hover,.drop.over{border-color:var(--green-deep);background:var(--green-soft);color:var(--text)}
+  .map-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+  footer{margin-top:46px;text-align:center;color:var(--muted-2);font-size:12px;border-top:1px solid var(--line);padding-top:20px}
+  footer b{color:var(--muted)}
+  .ver{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--muted-2)}
+
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.97) translateY(-6px)}to{opacity:1;transform:none}}
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 90px}
+    .grid{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .stat{display:none}
+    .search .kbd-hint{display:none}
+    .search input{padding-right:16px;font-size:16px}      /* 16px stops iOS/Android zoom-on-focus */
+    /* sticky search so it's always reachable one-thumbed */
+    .toolbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0;margin:0 -12px 12px;padding-left:12px;padding-right:12px;border-bottom:1px solid var(--line)}
+    .btn{flex:1;justify-content:center;padding:13px 12px}
+    .btn.primary{order:-1;flex-basis:100%}
+    #cmdBtn{display:none}                                  /* Ctrl+K is desktop-only */
+    .title h1{font-size:18px}
+    .title p{letter-spacing:2.5px;font-size:10px}
+    .brandmark{width:48px;height:48px}
+    .icobtn{width:44px;height:44px}                        /* min 44px touch target */
+    .chips{gap:7px}
+    .chip{padding:9px 14px}
+    .kpis{grid-template-columns:1fr 1fr}
+    .kpi .k-edit{opacity:1}                                /* no hover on touch */
+    .card{padding:16px 16px 14px}
+    .card:hover,.kpi:hover,.pill:hover{transform:none}     /* no hover-lift on touch */
+    .copy{padding:9px 14px;font-size:12.5px}               /* bigger tap target */
+    .fav{font-size:22px;padding:4px}
+    .overlay{padding:14px;align-items:stretch}
+    .modal{max-height:92vh;border-radius:16px}
+    .cmd-foot{display:none}
+  }
+  @media (max-width:380px){                                /* Fold 4 cover screen */
+    .kpis{grid-template-columns:1fr}
+    .title h1{font-size:16px}
+    .stat{display:none}
+    .toolbar{flex-direction:column}
+    .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brandmark" id="brandmark"></div>
+    <div class="title">
+      <h1><span class="word">ROLAND &amp; MIGA</span> · Command Center</h1>
+      <p>Auto Talent Solutions</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="stat"><b id="skillCount">0</b><span>Skills</span></div>
+    <div class="stat"><b id="stageCount">0</b><span>Stages</span></div>
+    <div class="hbtns">
+      <button class="icobtn" id="micBtn" title="Voice — say a skill out loud (V)">🎙️</button>
+      <button class="icobtn" id="toolsBtn" title="Tools — calculators & today's list (G)">🧰</button>
+      <button class="icobtn" id="themeBtn" title="Light / dark (T)">🌙</button>
+      <button class="icobtn" id="helpBtn" title="Keyboard shortcuts (?)">⌨️</button>
+    </div>
+  </header>
+
+  <div class="onboard" id="onboard" style="display:none">
+    <div style="font-size:26px">⚡</div>
+    <div class="ob-txt">Three ways to drive this: <b>search</b> anything, hit <span class="kbd">Ctrl</span>+<span class="kbd">K</span> for the <b>command palette</b>, or tap <b>🧭 What should I do now?</b>. Click a card, <b>Copy</b> the phrase, paste it to Claude to launch the skill. <b>★</b> star your go-to's.</div>
+    <button class="ob-x" id="obClose">Got it</button>
+  </div>
+
+  <div class="voice-banner" id="voiceBanner"><span class="vb-dot"></span><span id="voiceText">Listening… say a skill, like <b>"run my daily"</b> or <b>"send the invoice"</b></span></div>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A4E83C" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="text" placeholder="Search a skill, task or trigger…  invoice · source · content · chase" />
+      <div class="kbd-hint"><span class="kbd">/</span></div>
+    </div>
+    <button class="btn primary" id="pickerBtn">🧭 What should I do now?</button>
+    <button class="btn" id="cmdBtn">⌘ <span class="kbd" style="border:none;background:none;padding:0">Ctrl K</span></button>
+    <button class="btn" id="expandAll">Expand all</button>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div id="favRail" class="rail" style="display:none"></div>
+  <div id="recentRail" class="rail" style="display:none"></div>
+
+  <div id="stages"></div>
+  <div class="empty" id="empty" style="display:none">No skill matches that. Try another word — or hit <span class="kbd">Esc</span> to clear.</div>
+
+  <footer>
+    Skills run inside Claude — this hands you the phrase. Click a card → <b>Copy</b> → paste to Claude.<br/>
+    Your favourites, recents, theme and notes are saved on this device. Works fully offline.
+    <div class="ver" id="ver"></div>
+  </footer>
+</div>
+
+<!-- PICKER -->
+<div class="overlay" id="pickerOverlay">
+  <div class="modal">
+    <button class="close" data-close>&times;</button>
+    <h2>🧭 What should I do now?</h2>
+    <p class="sub">Pick your situation — I'll point you to the exact skill and the phrase to launch it.</p>
+    <div id="pickerBody"></div>
+  </div>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="overlay" id="cmdOverlay">
+  <div class="modal cmd">
+    <input id="cmdInput" type="text" placeholder="Search skills and actions…" autocomplete="off" />
+    <div class="cmd-list" id="cmdList"></div>
+    <div class="cmd-foot"><span><span class="kbd">↑</span><span class="kbd">↓</span> move</span><span><span class="kbd">↵</span> open & copy</span><span><span class="kbd">esc</span> close</span></div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div class="overlay" id="toolsOverlay">
+  <div class="modal">
+    <button class="close" data-close>&times;</button>
+    <h2>🧰 Agency Tools</h2>
+    <p class="sub">Your working desk — the numbers and the list you reach for every day.</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="empty">💷 Empty-Bay cost</button>
+      <button class="tab" data-tab="fee">📋 Fee &amp; guarantee</button>
+      <button class="tab" data-tab="attn">✅ Needs attention</button>
+    </div>
+
+    <div class="tool-pane active" data-pane="empty">
+      <div class="grid2">
+        <div class="field"><label>Labour rate (£/hour)</label><input type="number" id="eb_rate" value="80"/></div>
+        <div class="field"><label>Billable hours / tech / day</label><input type="number" id="eb_hours" value="6"/></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Parts profit / day (£)</label><input type="number" id="eb_parts" value="120"/><div class="hint">Optional — margin on parts a busy bay sells</div></div>
+        <div class="field"><label>Days the bay sits empty</label><input type="number" id="eb_days" value="20"/></div>
+      </div>
+      <div class="result">
+        <div class="bignum" id="eb_total">£0</div>
+        <div class="sub2">Total lost while the bay stays empty</div>
+        <div style="margin-top:12px">
+          <div class="rowstat"><span>Per day</span><b id="eb_day">£0</b></div>
+          <div class="rowstat"><span>Per week (5 days)</span><b id="eb_week">£0</b></div>
+          <div class="rowstat"><span>Per month (21 days)</span><b id="eb_month">£0</b></div>
+        </div>
+        <button class="btn primary" id="eb_copy" style="margin-top:13px;width:100%">Copy the cost-of-inaction line</button>
+      </div>
+    </div>
+
+    <div class="tool-pane" data-pane="fee">
+      <div class="grid2">
+        <div class="field"><label>Candidate salary (£/year)</label><input type="number" id="fe_salary" value="35000"/></div>
+        <div class="field"><label>Your fee (%)</label><input type="number" id="fe_pct" value="15"/></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Start date</label><input type="date" id="fe_start"/></div>
+        <div class="field"><label>Rebate / guarantee (weeks)</label><input type="number" id="fe_guar" value="12"/></div>
+      </div>
+      <div class="result">
+        <div class="bignum teal" id="fe_fee">£0</div>
+        <div class="sub2">Your placement fee · invoiced on start day, 7-day terms</div>
+        <div style="margin-top:12px">
+          <div class="rowstat"><span>Invoice due (start + 7 days)</span><b id="fe_due">—</b></div>
+          <div class="rowstat"><span>Day-7 retention check</span><b id="fe_d7">—</b></div>
+          <div class="rowstat"><span>Day-30 check-in</span><b id="fe_d30">—</b></div>
+          <div class="rowstat"><span>Guarantee expires</span><b id="fe_gend">—</b></div>
+          <div class="rowstat"><span>Day-60 testimonial + next vacancy</span><b id="fe_d60">—</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-pane" data-pane="attn">
+      <div class="attn-add">
+        <input type="text" id="attn_input" placeholder="Add something due today — overdue invoice, retention call, follow-up…"/>
+        <button class="btn primary" id="attn_add">Add</button>
+      </div>
+      <div id="attn_list"></div>
+      <p class="sub" style="margin-top:8px">Tip: your <b>Daily Driver</b> skill fills this for real — say <span class="kbd">run my daily</span>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CSV IMPORT -->
+<div class="overlay" id="csvOverlay">
+  <div class="modal">
+    <button class="close" data-close>&times;</button>
+    <h2>📥 Import a tracker CSV</h2>
+    <p class="sub">Drop a tracker export (Placements, Pipeline, Candidates…). It reads on your device only — nothing is uploaded.</p>
+    <div class="drop" id="csvDrop">Drag a <b>.csv</b> here, or click to choose<input type="file" id="csvFile" accept=".csv" style="display:none"/></div>
+    <div id="csvMap" style="display:none">
+      <p class="sub" id="csvInfo"></p>
+      <div class="map-row"><span>Count rows → set</span><select id="csvKpiCount" class="field" style="width:auto;padding:7px 10px"></select></div>
+      <div class="map-row"><span>Sum a £ column<select id="csvCol" class="field" style="width:100%;padding:7px 10px;margin-top:5px"></select></span><select id="csvKpiSum" class="field" style="width:auto;padding:7px 10px"></select></div>
+      <button class="btn primary" id="csvApply" style="width:100%;margin-top:6px">Apply to KPIs</button>
+    </div>
+  </div>
+</div>
+
+<!-- HELP -->
+<div class="overlay" id="helpOverlay">
+  <div class="modal">
+    <button class="close" data-close>&times;</button>
+    <h2>⌨️ Keyboard shortcuts</h2>
+    <p class="sub">Drive the whole thing without the mouse.</p>
+    <div class="rowstat"><span>Command palette</span><b><span class="kbd">Ctrl</span>+<span class="kbd">K</span></b></div>
+    <div class="rowstat"><span>Focus search</span><b><span class="kbd">/</span></b></div>
+    <div class="rowstat"><span>Jump to stage 1–8</span><b><span class="kbd">1</span>…<span class="kbd">8</span></b></div>
+    <div class="rowstat"><span>What should I do now</span><b><span class="kbd">W</span></b></div>
+    <div class="rowstat"><span>Tools (calculators)</span><b><span class="kbd">G</span></b></div>
+    <div class="rowstat"><span>Voice — say a skill</span><b><span class="kbd">V</span></b></div>
+    <div class="rowstat"><span>Toggle light / dark</span><b><span class="kbd">T</span></b></div>
+    <div class="rowstat"><span>Expand / collapse all</span><b><span class="kbd">E</span></b></div>
+    <div class="rowstat"><span>Close / clear</span><b><span class="kbd">Esc</span></b></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- Live data (regenerated on demand). If missing, the built-in catalogue is used. -->
+<script src="skills-data.js" onerror="window.RM_DATA=null"></script>
+<script>
+/* ============================================================
+   BRAND ASSETS (inline SVG)
+   ============================================================ */
+const MONOGRAM = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-label="Roland & Miga">
+<defs>
+<linearGradient id="mc" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F0F0F0"/><stop offset="35%" stop-color="#B8B8B8"/><stop offset="50%" stop-color="#5A5A5A"/><stop offset="65%" stop-color="#9A9A9A"/><stop offset="100%" stop-color="#E8E8E8"/></linearGradient>
+<linearGradient id="mg" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7DB81F"/><stop offset="50%" stop-color="#A4E83C"/><stop offset="100%" stop-color="#D4F25A"/></linearGradient>
+<linearGradient id="mt" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0F8C9C"/><stop offset="50%" stop-color="#2DD8E0"/><stop offset="100%" stop-color="#7BEEF0"/></linearGradient>
+<filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="200" height="200" fill="#000"/>
+<g transform="translate(45,45) scale(1.1)">
+<g fill="url(#mc)"><g transform="translate(55,55)">
+<rect x="-4" y="-58" width="8" height="12" rx="1"/><rect x="-4" y="-58" width="8" height="12" rx="1" transform="rotate(45)"/><rect x="-4" y="-58" width="8" height="12" rx="1" transform="rotate(90)"/><rect x="-4" y="-58" width="8" height="12" rx="1" transform="rotate(135)"/><rect x="-4" y="-58" width="8" height="12" rx="1" transform="rotate(180)"/><rect x="-4" y="-58" width="8" height="12" rx="1" transform="rotate(225)"/><rect x="-4" y="-58" width="8" height="12" rx="1" transform="rotate(270)"/><rect x="-4" y="-58" width="8" height="12" rx="1" transform="rotate(315)"/>
+</g></g>
+<circle cx="55" cy="55" r="48" fill="url(#mc)"/><circle cx="55" cy="55" r="38" fill="#000"/><circle cx="55" cy="55" r="48" fill="none" stroke="#FFF" stroke-width="0.6" opacity="0.6"/>
+<g filter="url(#mglow)">
+<path d="M 25 78 Q 40 70 58 60 L 70 50 L 64 44 L 80 38 L 76 56 L 70 50 L 56 64 Q 38 76 25 84 Z" fill="url(#mt)" opacity="0.95"/>
+<path d="M 30 82 Q 50 65 78 42 L 92 32 L 84 24 L 108 22 L 102 46 L 94 38 L 80 50 Q 56 70 38 88 Z" fill="url(#mg)"/>
+</g></g></svg>`;
+const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7DB81F"/><stop offset="100%" stop-color="#A4E83C"/></linearGradient><linearGradient id="t" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0F8C9C"/><stop offset="100%" stop-color="#2DD8E0"/></linearGradient><linearGradient id="c" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E8E8E8"/><stop offset="100%" stop-color="#7A7A7A"/></linearGradient></defs><rect width="64" height="64" fill="#000" rx="8"/><g transform="translate(8,8)"><circle cx="24" cy="24" r="22" fill="url(#c)"/><circle cx="24" cy="24" r="16" fill="#000"/><path d="M 11 36 Q 22 28 33 17 L 39 12 L 36 8 L 46 8 L 44 18 L 40 14 L 30 24 Q 20 32 14 40 Z" fill="url(#g)"/><path d="M 9 34 Q 18 28 26 22 L 32 17 L 30 14 L 38 12 L 36 22 L 33 19 L 24 27 Q 16 33 11 38 Z" fill="url(#t)" opacity="0.7"/></g></svg>`;
+document.getElementById('brandmark').innerHTML = MONOGRAM;
+const favUrl='data:image/svg+xml;utf8,'+encodeURIComponent(FAVICON);
+let lk=document.createElement('link');lk.rel='icon';lk.href=favUrl;document.head.appendChild(lk);
+let al=document.createElement('link');al.rel='apple-touch-icon';al.href=favUrl;document.head.appendChild(al);
+
+/* Service worker for offline + installable PWA (only when served over http/https;
+   silently skipped on file://). manifest.json + icons are real files alongside. */
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+const VERSION="v2.0 · built 4 Jun 2026";
+document.getElementById('ver').textContent=VERSION;
+
+/* ============================================================
+   SKILL DATA
+   ============================================================ */
+const STAGES_INLINE = [
+  {id:"run-day",num:"1",color:"#A4E83C",title:"Run the day",sub:"Start here — your morning sweep and weekly planning",skills:[
+    {name:"Daily Driver",skill:"roland-miga-daily-driver",tag:"Daily sweep",
+     desc:"Your recurring agency sweep — the actions that get missed: live placements, client & candidate outreach, follow-ups gone quiet, open vacancies, admin.",
+     when:"First thing every working day. Walks each section, drafts the action or hands off to a specialist skill, logs everything, ends with an action card.",
+     produces:["Action card","Activity log"],triggers:["run my daily","what should I do today","run the sweep"],related:["roland-miga-pipeline-review"]},
+    {name:"Pipeline Review",skill:"roland-miga-pipeline-review",tag:"Monday 20-min",
+     desc:"Monday sweep of every live deal across the 9 funnel stages, traffic-lighted by movement, with a weighted 30/60/90-day revenue forecast.",
+     when:"Monday morning, or any time you ask 'where am I this week?'. Turns daily firefighting into a forecast — what's hot, what's stuck.",
+     produces:["Forecast","RAG board"],triggers:["run my pipeline","Monday review","forecast my next 90 days"],related:["roland-miga-daily-driver","roland-miga-post-mortem"]}
+  ]},
+  {id:"win",num:"2",color:"#2DD8E0",title:"Win clients",sub:"Business development, outreach and closing the garage",skills:[
+    {name:"BD Outreach",skill:"roland-miga-bd-outreach",tag:"Cold outreach pack",
+     desc:"Turns a target garage into a ready-to-send pack — prospect brief, the Empty-Bay cost angle in their own numbers, and copy-paste cold emails, LinkedIn notes and phone openers in your voice.",
+     when:"Going after a named garage/group, or running your Top 10. You send — this writes.",
+     produces:["5-email sequence","LinkedIn note","Phone opener"],triggers:["build my BD outreach","I'm going after [garage]","do my Top 10","write the cold email for [garage]"],related:["roland-miga-diagnostic-call","roland-miga-linkedin-dm-engine"]},
+    {name:"LinkedIn DM Engine",skill:"roland-miga-linkedin-dm-engine",tag:"Daily 10 DMs",
+     desc:"Builds your daily DM pack — 5 garage owners (BD) + 5 technicians (nurture). Reads prior history so cold openers skip people already talking, drafts each in your voice as unsent drafts.",
+     when:"Daily LinkedIn outreach. You always click Send manually — it never auto-sends.",
+     produces:["10 drafted DMs","Calendar reminders"],triggers:["run my LinkedIn DMs","build today's DM pack","do my daily DMs"],related:["roland-miga-bd-outreach"]},
+    {name:"Diagnostic Call",skill:"roland-miga-diagnostic-call",tag:"The client close",
+     desc:"Runs your free 15-minute hiring Diagnostic Call — built as a diagnosis, not a pitch. Preps you, gives a LIVE call console (six beats, a live Empty-Bay calculator, one-tap objection answers), then debriefs.",
+     when:"Whenever a garage owner call is booked. The conversation that turns a call into a signed client.",
+     produces:["Live call console","Debrief + next step"],triggers:["I've got a diagnostic call","prep me for a call","run my call"],related:["client-sales-skill","roland-miga-bd-outreach"]},
+    {name:"Client Sales",skill:"client-sales-skill",tag:"Sell the role",
+     desc:"Sales execution for warm clients — sell a vacancy, explain the cost of inaction, pull the pain, handle objections, structure the close around a specific role.",
+     when:"When an existing (VRS) client sits on a vacancy and you need commitment. Paste the job spec and ask what to say.",
+     produces:["Sales script","Objection answers"],triggers:["sell the job","pull the pain","client won't commit","help me sell this"],related:["roland-miga-diagnostic-call"]}
+  ]},
+  {id:"fill",num:"3",color:"#B8F040",title:"Fill the role",sub:"Source the techs, screen them, package them for the client",skills:[
+    {name:"Source & Screen",skill:"roland-miga-source-and-screen",tag:"Sourcing pack",
+     desc:"Turns a vacancy into a ready-to-work pack — tightened spec, boolean strings (LinkedIn/Indeed/Google), a 'where to look' map, copy-paste outreach, and a screening scorecard that reads real workshop ability.",
+     when:"The moment you've got a role to fill. You run the searches — this does the thinking. Logs the vacancy.",
+     produces:["Boolean strings","Outreach","Screening scorecard"],triggers:["I've got a job to fill","find me a tech","build me the search","screen this candidate"],related:["roland-miga-submission-profile","roland-miga-temp-contract"]},
+    {name:"Submission Profile",skill:"roland-miga-submission-profile",tag:"One-pager",
+     desc:"Turns a screened tech into a sharp one-pager a workshop owner reads and says 'yes, get them in'. Your verdict, real ability, tickets, the commercial line, one honest flag, fee + next step. Holds back surname/contact until they commit.",
+     when:"After you've screened someone and want to put them forward.",
+     produces:["Branded HTML page","Word .docx"],triggers:["submit this candidate","build me a profile","package this candidate"],related:["roland-miga-placement-closer","roland-miga-source-and-screen"]}
+  ]},
+  {id:"close",num:"4",color:"#5BE5EC",title:"Close & keep the placement",sub:"Interview → offer → start day → retention. Protect the fee.",skills:[
+    {name:"Placement Closer",skill:"roland-miga-placement-closer",tag:"Yes → started",
+     desc:"Closes the gap from 'yes, get them in' to 'started day 1'. Coordinates the walk-around, brokers the offer (you as buffer on money), locks 7-day terms before submission, chases the start day so nobody ghosts.",
+     when:"When a client wants to interview or make an offer — the highest-leverage moment in the stack.",
+     produces:["Offer broker plan","Locked terms"],triggers:["client wants to interview","they want to make an offer","candidate accepted — what next","candidate is wobbling"],related:["roland-miga-retention-sequence","roland-miga-invoice-collection","roland-miga-submission-profile"]},
+    {name:"Retention Sequence",skill:"roland-miga-retention-sequence",tag:"Day 1/7/30/60",
+     desc:"Runs the 4-touchpoint retention sequence after a placement starts. Protects the placement and the fee, and at day 60 asks for the testimonial and next vacancy — one placement into three.",
+     when:"From the candidate's start day onward. Catches early drop-out risk; converts a placement into repeat business.",
+     produces:["4 touchpoint scripts","Testimonial ask"],triggers:["the candidate started","day 7 check-in","day 30 follow-up","ask for the testimonial"],related:["roland-miga-invoice-collection","roland-miga-placement-closer"]},
+    {name:"Temp & Contract",skill:"roland-miga-temp-contract",tag:"Temp · contract · temp-to-perm",
+     desc:"Handles temp, contract and temp-to-perm placements (RFS partnership). Three modes: fast cover, fixed-term project work, and the 16-week rule as a risk-free trial-hire pitch.",
+     when:"When a client signals urgency without commitment, or interest in 'try before you buy'. Holiday/sickness cover or EV-transition project roles.",
+     produces:["RFS handoff","IR35 check"],triggers:["temp placement","contract role","temp-to-perm","16-week rule","holiday cover"],related:["roland-miga-source-and-screen"]},
+    {name:"Post-Mortem",skill:"roland-miga-post-mortem",tag:"Learn from losses",
+     desc:"A 6-question debrief on every lost deal — dead briefs, ghosted candidates, no-show interviews, failed offers, early drop-outs. Logs each loss tagged by stage and failure mode so patterns surface fast.",
+     when:"Any time a deal dies. The skill nobody builds because it stings — and the one that compounds fastest.",
+     produces:["Tagged loss log","Pattern insight"],triggers:["I lost this one","deal died","candidate ghosted","post-mortem","log the loss"],related:["roland-miga-pipeline-review"]}
+  ]},
+  {id:"paid",num:"5",color:"#A4E83C",title:"Get paid",sub:"Invoice on start day, hold your terms, chase the fee",skills:[
+    {name:"Invoice & Collection",skill:"roland-miga-invoice-collection",tag:"Cash in",
+     desc:"Generates and sends the invoice on the candidate's start day, runs the 7-day terms collection sequence, and handles payment-terms objections without folding.",
+     when:"On every start day, through to payment. Protects your 7-day terms with confidence-led scripts, not apologies.",
+     produces:["Invoice","7-day chase sequence"],triggers:["send the invoice","chase the fee","they haven't paid","invoice overdue","client wants 30 days"],related:["roland-miga-placement-closer","roland-miga-retention-sequence"]}
+  ]},
+  {id:"grow",num:"6",color:"#2DD8E0",title:"Grow your name",sub:"Content, video and social that attract clients and candidates",skills:[
+    {name:"Content Engine",skill:"roland-miga-content-engine",tag:"Month of content",
+     desc:"Builds a complete month of branded social content — 10 posts (5 six-slide carousels + 5 pull-quote singles), the GoHighLevel-ready CSV, and the upload guide. Your logo, brand colours, workshop voice.",
+     when:"When you want next month's content batch, scheduled posts, or a GHL Social Planner upload.",
+     produces:["10 posts","GHL CSV","Upload guide"],triggers:["build me next month's content","build the next batch","do another month"],related:["roland-miga-video-engine","social-media-manager"]},
+    {name:"Video Engine",skill:"roland-miga-video-engine",tag:"Scripts & ideas",
+     desc:"Creates video content four ways: script-to-video briefs, short-form scripts (Reels/TikTok/Shorts), talking-head scripts for one-take delivery, and repurposing a transcript into a clip map.",
+     when:"When you want a video idea, a script, a shot list, or to turn a long video into clips.",
+     produces:["Shot list","Short-form scripts","Clip map"],triggers:["turn this into a video","give me a video idea","talking head script","what can I film"],related:["roland-miga-video-edit","roland-miga-content-engine"]},
+    {name:"Video Edit",skill:"roland-miga-video-edit",tag:"CapCut workflow",
+     desc:"End-to-end mobile editing — CapCut setup, auto captions, your black-and-green brand styling, hook overlays, export settings, and platform-ready copy-paste descriptions.",
+     when:"When you've filmed something and need to edit, caption, brand and post it.",
+     produces:["Edited video","Platform descriptions"],triggers:["edit my video","add captions","video description","brand my video"],related:["roland-miga-video-engine"]},
+    {name:"Social Media Manager",skill:"social-media-manager",tag:"General social",
+     desc:"General-purpose AI social media manager for planning and managing posts across platforms.",
+     when:"For broader social management beyond the structured monthly batch.",
+     produces:["Post plan"],triggers:["manage my social media","plan my posts"],related:["roland-miga-content-engine"]}
+  ]},
+  {id:"diag",num:"7",color:"#B8F040",title:"Diagnostics edge",sub:"Your 25 years under the bonnet, on tap",skills:[
+    {name:"Auto Diagnostics Co-Diag",skill:"auto-diagnostics-codiag",tag:"Fault diagnosis",
+     desc:"Co-diagnostic mode for vehicle faults — vehicle ID, online TSB/recall research, narrowing questions, prioritised cause analysis, and a neutrally-branded A4 customer report PDF. DTCs, misfires, immobiliser/PATS, injector coding.",
+     when:"Any workshop diagnostic scenario — a complaint, fault codes, a reg/VIN, an intermittent fault. The technical edge no other recruiter has.",
+     produces:["Cause analysis","A4 report PDF"],triggers:["let's diagnose","got a fault on","customer brought in","co-diag"],related:[]}
+  ]},
+  {id:"admin",num:"8",color:"#A8A8A8",title:"Find things & tidy up",sub:"Locate the right asset and keep the workspace clean",skills:[
+    {name:"Find Asset",skill:"roland-miga-find-asset",tag:"Locate a file",
+     desc:"Finds the right file in your 200+ document library by what you're TRYING to do, not by filename. Returns the single best asset, its path, a one-line why, and two runners-up.",
+     when:"When you know you've got something but can't remember where — 'I'm cold-emailing a garage, what do I use?'",
+     produces:["Best file + path","2 runners-up"],triggers:["find me the asset for [task]","which file do I need for [task]","where's my [thing]"],related:[]},
+    {name:"Chat Organiser",skill:"roland-miga-chat-organiser",tag:"Tidy chats",
+     desc:"Audits your loose Claude chats and produces a project-filing plan. Re-reads your actual chats and projects each run, then gives a grouped filing plan (printable checklist on request).",
+     when:"Monthly housekeeping — 'sort my chats', 'tidy up my conversations'.",
+     produces:["Filing plan","Printable checklist"],triggers:["sort my chats","organise my conversations","where should these chats live"],related:[]},
+    {name:"Consolidate Memory",skill:"consolidate-memory",tag:"Memory upkeep",
+     desc:"A reflective pass over Claude's memory files — merges duplicates, fixes stale facts, prunes the index so what Claude remembers about you stays accurate.",
+     when:"Occasionally, to keep Claude's long-term memory of you clean and correct.",
+     produces:["Cleaned memory index"],triggers:["consolidate my memory","tidy up what you remember"],related:[]}
+  ]}
+];
+
+const PICKER_INLINE={
+  start:{q:"Where are you right now?",opts:[
+    {t:"Just starting my day",go:"day"},
+    {t:"Chasing new clients / business",go:"win"},
+    {t:"I've got a role to fill",go:"fill"},
+    {t:"A deal is moving (interview / offer / started)",go:"close"},
+    {t:"I need to get paid",a:"roland-miga-invoice-collection"},
+    {t:"Marketing — content or video",go:"grow"},
+    {t:"A workshop / diagnostic question",a:"auto-diagnostics-codiag"},
+    {t:"I can't find a file I made",a:"roland-miga-find-asset"}]},
+  day:{q:"What kind of start?",opts:[
+    {t:"Normal working day",a:"roland-miga-daily-driver"},
+    {t:"It's Monday / I want a forecast",a:"roland-miga-pipeline-review"}]},
+  win:{q:"What's the play?",opts:[
+    {t:"Cold outreach to a named garage",a:"roland-miga-bd-outreach"},
+    {t:"My daily LinkedIn DMs",a:"roland-miga-linkedin-dm-engine"},
+    {t:"A discovery / diagnostic call is booked",a:"roland-miga-diagnostic-call"},
+    {t:"Sell a vacancy to a warm client",a:"client-sales-skill"}]},
+  fill:{q:"At what point?",opts:[
+    {t:"Brand new vacancy — need to source",a:"roland-miga-source-and-screen"},
+    {t:"Screened someone — put them forward",a:"roland-miga-submission-profile"},
+    {t:"Client wants it fast / on trial",a:"roland-miga-temp-contract"}]},
+  close:{q:"What's happening with the deal?",opts:[
+    {t:"Interview booked / offer on the table",a:"roland-miga-placement-closer"},
+    {t:"Candidate has started",a:"roland-miga-retention-sequence"},
+    {t:"I lost it / it fell through",a:"roland-miga-post-mortem"},
+    {t:"Time to invoice",a:"roland-miga-invoice-collection"}]},
+  grow:{q:"What do you need?",opts:[
+    {t:"A month of social posts",a:"roland-miga-content-engine"},
+    {t:"A video idea or script",a:"roland-miga-video-engine"},
+    {t:"Edit / caption a video I filmed",a:"roland-miga-video-edit"}]}
+};
+
+/* search synonyms → boost matching */
+const SYNONYMS_INLINE={
+  "roland-miga-invoice-collection":"money cash fee paid payment chase overdue debt collect bill",
+  "roland-miga-source-and-screen":"hire recruit candidate tech technician search find boolean vacancy job",
+  "roland-miga-bd-outreach":"sales business development cold email prospect garage client win lead",
+  "roland-miga-content-engine":"marketing social media posts carousel instagram linkedin",
+  "roland-miga-placement-closer":"offer interview close deal accept start",
+  "roland-miga-retention-sequence":"keep aftercare follow up check in testimonial guarantee",
+  "auto-diagnostics-codiag":"car vehicle fault dtc fault code misfire engine workshop diagnose obd",
+  "roland-miga-diagnostic-call":"discovery call meeting close client booked",
+  "roland-miga-daily-driver":"morning routine today sweep tasks todo",
+  "roland-miga-pipeline-review":"forecast revenue funnel deals weekly monday"
+};
+
+/* ---- External data override (skills-data.js) keeps the catalogue current
+        without touching this file. Falls back to the built-in copy if absent. ---- */
+const _ext = (typeof window!=='undefined' && window.RM_DATA) ? window.RM_DATA : null;
+const STAGES   = (_ext && _ext.STAGES   && _ext.STAGES.length)   ? _ext.STAGES   : STAGES_INLINE;
+const PICKER   = (_ext && _ext.PICKER)                            ? _ext.PICKER   : PICKER_INLINE;
+const SYNONYMS = (_ext && _ext.SYNONYMS)                          ? _ext.SYNONYMS : SYNONYMS_INLINE;
+const DATA_DATE = (_ext && _ext.generated) ? _ext.generated : "built-in";
+
+/* ============================================================
+   STATE (localStorage)
+   ============================================================ */
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('rm_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('rm_'+k,JSON.stringify(v))}catch(e){}}};
+let favorites=LS.get('favorites',[]);
+let recents=LS.get('recents',[]);
+let activeStage=LS.get('activeStage','all');
+let attn=LS.get('attn',[]);
+
+const allSkills=STAGES.flatMap(s=>s.skills.map(k=>({...k,stageId:s.id,color:s.color,stageTitle:s.title})));
+const byId=id=>allSkills.find(k=>k.skill===id);
+document.getElementById('skillCount').textContent=allSkills.length;
+document.getElementById('stageCount').textContent=STAGES.length;
+
+/* THEME */
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('themeBtn').textContent=t==='dark'?'🌙':'☀️';document.querySelector('meta[name=theme-color]').setAttribute('content',t==='dark'?'#0A0A0A':'#f4f5f2');LS.set('theme',t);}
+applyTheme(LS.get('theme','dark'));
+document.getElementById('themeBtn').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
+/* ONBOARDING */
+if(!LS.get('onboarded',false)){document.getElementById('onboard').style.display='flex';}
+document.getElementById('obClose').onclick=()=>{document.getElementById('onboard').style.display='none';LS.set('onboarded',true);};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function escHTML(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function escAttr(s){return s.replace(/"/g,'&quot;');}
+function highlightVars(t){return escHTML(t).replace(/\[([^\]]+)\]/g,'<span class="var">[$1]</span>');}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
+function copyText(txt,cb){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>cb&&cb(true)).catch(()=>fallbackCopy(txt,cb));}
+  else fallbackCopy(txt,cb);
+}
+function fallbackCopy(txt,cb){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);cb&&cb(true);}catch(e){cb&&cb(false);}}
+function pushRecent(id){recents=[id,...recents.filter(x=>x!==id)].slice(0,6);LS.set('recents',recents);renderRails();}
+function fmtGBP(n){return '£'+Math.round(n).toLocaleString('en-GB');}
+function fmtDate(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+
+/* fill [tokens] from per-card inputs */
+function resolveTrigger(card,trigger){
+  return trigger.replace(/\[([^\]]+)\]/g,(m,name)=>{
+    const inp=card.querySelector('.varbox input[data-var="'+name+'"]');
+    return inp&&inp.value.trim()?inp.value.trim():m;
+  });
+}
+
+/* ============================================================
+   RENDER: chips, rails, stages, cards
+   ============================================================ */
+const chipsEl=document.getElementById('chips');
+const stagesEl=document.getElementById('stages');
+
+function buildChips(){
+  chipsEl.innerHTML='';
+  const mk=(stage,label,color)=>{const c=document.createElement('div');c.className='chip'+(activeStage===stage?' active':'');c.dataset.stage=stage;c.innerHTML=`<span class="dot" style="--ico:${color}"></span>${label}`;c.onclick=()=>{activeStage=stage;LS.set('activeStage',stage);buildChips();if(stage!=='all'){const t=document.getElementById('stage-'+stage);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}render();};return c;};
+  chipsEl.appendChild(mk('all','All skills','#A4E83C'));
+  STAGES.forEach(s=>chipsEl.appendChild(mk(s.id,s.title,s.color)));
+}
+
+function renderRails(){
+  const fr=document.getElementById('favRail'),rr=document.getElementById('recentRail');
+  if(favorites.length){
+    fr.style.display='block';
+    fr.innerHTML=`<div class="rail-head">★ Favourites</div><div class="rail-row">`+
+      favorites.map(id=>{const k=byId(id);return k?`<div class="pill" data-jump="${k.skill}"><span class="pdot" style="--ico:${k.color}"></span><span class="star">★</span>${k.name}</div>`:''}).join('')+`</div>`;
+  }else fr.style.display='none';
+  if(recents.length){
+    rr.style.display='block';
+    rr.innerHTML=`<div class="rail-head">🕘 Recently used</div><div class="rail-row">`+
+      recents.map(id=>{const k=byId(id);return k?`<div class="pill" data-jump="${k.skill}"><span class="pdot" style="--ico:${k.color}"></span>${k.name}</div>`:''}).join('')+`</div>`;
+  }else rr.style.display='none';
+  document.querySelectorAll('.pill[data-jump]').forEach(p=>p.onclick=()=>jumpToCard(p.dataset.jump));
+}
+
+function cardHTML(k){
+  const fav=favorites.includes(k.skill);
+  const hasVars=k.triggers.some(t=>/\[[^\]]+\]/.test(t));
+  const vars=[...new Set(k.triggers.join(' ').match(/\[([^\]]+)\]/g)||[])].map(v=>v.slice(1,-1));
+  const varbox=hasVars?`<div class="varbox">`+vars.map(v=>`<label>${v}<input data-var="${escAttr(v)}" placeholder="${escAttr(v)}…"/></label>`).join('')+`</div>`:'';
+  const triggers=k.triggers.map(t=>`<div class="trigger"><code>${highlightVars(t)}</code><button class="copy" data-copy="${escAttr(t)}">Copy</button></div>`).join('');
+  const produces=(k.produces&&k.produces.length)?`<div class="produces">`+k.produces.map(p=>`<span class="ptag">${escHTML(p)}</span>`).join('')+`</div>`:'';
+  const related=(k.related&&k.related.length)?`<div class="relrow">Then → `+k.related.map(r=>{const rk=byId(r);return rk?`<span class="rellink" data-jump="${rk.skill}">${rk.name}</span>`:''}).filter(Boolean).join(' · ')+`</div>`:'';
+  return `<div class="card" data-skill="${k.skill}" style="--ico:${k.color}">
+    <div class="toprow"><span class="tag">${k.stageTitle} · ${k.tag}</span>
+      <button class="fav${fav?' on':''}" data-fav="${k.skill}" title="Favourite">${fav?'★':'☆'}</button></div>
+    <h3>${k.name} <span class="expand-hint">▼</span></h3>
+    <div class="desc">${k.desc}</div>
+    <div class="more">
+      <p class="lbl">What it produces</p>${produces}
+      <p class="lbl">When to use</p><p class="when">${k.when}</p>
+      <p class="lbl t">Say this to launch it</p>${varbox}${triggers}${related}
+    </div>
+  </div>`;
+}
+
+function render(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  stagesEl.innerHTML='';let shown=0;
+  STAGES.forEach(s=>{
+    if(activeStage!=='all'&&activeStage!==s.id)return;
+    const matched=s.skills.filter(k=>{
+      if(!q)return true;
+      const hay=(k.name+' '+k.desc+' '+k.when+' '+k.tag+' '+k.triggers.join(' ')+' '+(k.produces||[]).join(' ')+' '+s.title+' '+(SYNONYMS[k.skill]||'')).toLowerCase();
+      return hay.includes(q);
+    });
+    if(!matched.length)return;shown+=matched.length;
+    const sec=document.createElement('div');sec.className='stage';sec.id='stage-'+s.id;
+    sec.innerHTML=`<div class="stage-head"><div class="stage-num" style="--ico:${s.color}">${s.num}</div><div><h2>${s.title}</h2><p>${s.sub}</p></div></div><div class="grid">${matched.map(k=>cardHTML({...k,color:s.color,stageTitle:s.title})).join('')}</div>`;
+    stagesEl.appendChild(sec);
+  });
+  document.getElementById('empty').style.display=shown?'none':'block';
+  wireCards();
+}
+
+function wireCards(){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.onclick=e=>{
+      if(e.target.closest('.copy')||e.target.closest('.fav')||e.target.closest('input')||e.target.closest('label')||e.target.closest('.rellink'))return;
+      card.classList.toggle('open');
+      const h=card.querySelector('.expand-hint');if(h)h.textContent=card.classList.contains('open')?'▲':'▼';
+    };
+  });
+  document.querySelectorAll('.fav').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();const id=b.dataset.fav;
+    if(favorites.includes(id)){favorites=favorites.filter(x=>x!==id);}else{favorites=[...favorites,id];toast('★ Added to favourites');}
+    LS.set('favorites',favorites);render();renderRails();
+  });
+  document.querySelectorAll('.copy').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();const card=b.closest('.card');
+    const txt=resolveTrigger(card,b.getAttribute('data-copy'));
+    copyText(txt,ok=>{
+      if(ok){b.textContent='Copied ✓';b.classList.add('done');toast('Copied — paste it to Claude');pushRecent(card.dataset.skill);setTimeout(()=>{b.textContent='Copy';b.classList.remove('done');},1400);}
+      else{b.textContent='Ctrl+C';}
+    });
+  });
+  document.querySelectorAll('.rellink[data-jump]').forEach(r=>r.onclick=e=>{e.stopPropagation();jumpToCard(r.dataset.jump);});
+}
+
+function jumpToCard(skillId){
+  const k=byId(skillId);if(!k)return;
+  if(activeStage!=='all'&&activeStage!==k.stageId){activeStage='all';LS.set('activeStage','all');buildChips();}
+  document.getElementById('search').value='';render();
+  setTimeout(()=>{
+    const card=document.querySelector('.card[data-skill="'+skillId+'"]');
+    if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('open');const h=card.querySelector('.expand-hint');if(h)h.textContent='▲';card.style.borderColor=k.color;setTimeout(()=>card.style.borderColor='',1200);}
+  },60);
+}
+
+/* ============================================================
+   SEARCH + buttons
+   ============================================================ */
+const searchEl=document.getElementById('search');
+searchEl.value=LS.get('lastSearch','');
+searchEl.addEventListener('input',()=>{LS.set('lastSearch',searchEl.value);render();});
+searchEl.addEventListener('keydown',e=>{if(e.key==='Escape'){searchEl.value='';LS.set('lastSearch','');render();searchEl.blur();}});
+
+let expanded=false;
+function toggleExpand(){expanded=!expanded;document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('open',expanded);const h=c.querySelector('.expand-hint');if(h)h.textContent=expanded?'▲':'▼';});document.getElementById('expandAll').textContent=expanded?'Collapse all':'Expand all';}
+document.getElementById('expandAll').onclick=toggleExpand;
+
+/* ============================================================
+   OVERLAYS generic
+   ============================================================ */
+function openOverlay(id){document.getElementById(id).classList.add('show');}
+function closeOverlay(el){el.classList.remove('show');}
+document.querySelectorAll('.overlay').forEach(ov=>{
+  ov.addEventListener('click',e=>{if(e.target===ov)closeOverlay(ov);});
+  ov.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeOverlay(ov));
+});
+
+/* PICKER */
+const pickerOverlay=document.getElementById('pickerOverlay'),pickerBody=document.getElementById('pickerBody');
+document.getElementById('pickerBtn').onclick=()=>{openOverlay('pickerOverlay');renderPicker('start');};
+function renderPicker(node){
+  const n=PICKER[node];
+  pickerBody.innerHTML=`<p class="q">${n.q}</p>`+n.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.t}</button>`).join('')+(node!=='start'?`<button class="opt" data-back="1" style="opacity:.7">← Back</button>`:'');
+  pickerBody.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.back){renderPicker('start');return;}const o=n.opts[+b.dataset.i];if(o.go)renderPicker(o.go);else if(o.a)pickerAnswer(o.a);});
+}
+function pickerAnswer(id){
+  const k=byId(id);if(!k)return;
+  pickerBody.innerHTML=`<div class="answer"><h4>${k.name}</h4><p>${k.desc}</p><p class="lbl t">Say this to launch it</p>`+
+    k.triggers.map(t=>`<div class="trigger"><code>${highlightVars(t)}</code><button class="copy" data-copy="${escAttr(t)}">Copy</button></div>`).join('')+
+    `<button class="opt" data-back="1" style="margin-top:14px;opacity:.7">← Start over</button></div>`;
+  pickerBody.querySelector('[data-back]').onclick=()=>renderPicker('start');
+  pickerBody.querySelectorAll('.copy').forEach(b=>b.onclick=()=>copyText(b.getAttribute('data-copy'),ok=>{if(ok){b.textContent='Copied ✓';b.classList.add('done');toast('Copied — paste it to Claude');pushRecent(id);setTimeout(()=>{b.textContent='Copy';b.classList.remove('done');},1400);}}));
+}
+
+/* COMMAND PALETTE */
+const cmdOverlay=document.getElementById('cmdOverlay'),cmdInput=document.getElementById('cmdInput'),cmdList=document.getElementById('cmdList');
+const ACTIONS=[
+  {label:"What should I do now?",sub:"picker",act:()=>{closeOverlay(cmdOverlay);openOverlay('pickerOverlay');renderPicker('start');},color:"#A4E83C"},
+  {label:"Open Tools — Empty-Bay cost",sub:"calculator",act:()=>{closeOverlay(cmdOverlay);openTools('empty');},color:"#2DD8E0"},
+  {label:"Open Tools — Fee & guarantee",sub:"calculator",act:()=>{closeOverlay(cmdOverlay);openTools('fee');},color:"#2DD8E0"},
+  {label:"Open Tools — Needs attention",sub:"today",act:()=>{closeOverlay(cmdOverlay);openTools('attn');},color:"#2DD8E0"},
+  {label:"Toggle light / dark",sub:"theme",act:()=>{applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');},color:"#A8A8A8"}
+];
+let cmdItems=[],cmdSel=0;
+function openCmd(){openOverlay('cmdOverlay');cmdInput.value='';renderCmd('');setTimeout(()=>cmdInput.focus(),30);}
+function renderCmd(q){
+  q=q.toLowerCase();
+  const skillItems=allSkills.filter(k=>!q||(k.name+' '+k.tag+' '+(SYNONYMS[k.skill]||'')+' '+k.triggers.join(' ')).toLowerCase().includes(q))
+    .map(k=>({label:k.name,sub:k.stageTitle,color:k.color,act:()=>{closeOverlay(cmdOverlay);jumpToCard(k.skill);copyText(k.triggers[0],ok=>{if(ok){toast('Copied: "'+k.triggers[0]+'"');pushRecent(k.skill);}});}}));
+  const actItems=ACTIONS.filter(a=>!q||(a.label+' '+a.sub).toLowerCase().includes(q));
+  cmdItems=[...skillItems,...actItems];cmdSel=0;
+  cmdList.innerHTML=cmdItems.length?cmdItems.map((it,i)=>`<div class="cmd-item${i===0?' sel':''}" data-i="${i}"><span class="ci-dot" style="--ico:${it.color}"></span>${escHTML(it.label)}<span class="ci-sub">${escHTML(it.sub)}</span></div>`).join(''):`<div style="padding:20px;color:var(--muted);text-align:center">No match</div>`;
+  cmdList.querySelectorAll('.cmd-item').forEach(el=>{el.onmouseenter=()=>{cmdSel=+el.dataset.i;updateSel();};el.onclick=()=>cmdItems[+el.dataset.i].act();});
+}
+function updateSel(){cmdList.querySelectorAll('.cmd-item').forEach((el,i)=>el.classList.toggle('sel',i===cmdSel));const sel=cmdList.querySelector('.cmd-item.sel');if(sel)sel.scrollIntoView({block:'nearest'});}
+cmdInput.addEventListener('input',()=>renderCmd(cmdInput.value));
+cmdInput.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();cmdSel=Math.min(cmdSel+1,cmdItems.length-1);updateSel();}
+  else if(e.key==='ArrowUp'){e.preventDefault();cmdSel=Math.max(cmdSel-1,0);updateSel();}
+  else if(e.key==='Enter'){e.preventDefault();if(cmdItems[cmdSel])cmdItems[cmdSel].act();}
+  else if(e.key==='Escape'){closeOverlay(cmdOverlay);}
+});
+document.getElementById('cmdBtn').onclick=openCmd;
+
+/* TOOLS */
+const toolsOverlay=document.getElementById('toolsOverlay');
+document.getElementById('toolsBtn').onclick=()=>openTools('empty');
+function openTools(tab){openOverlay('toolsOverlay');setTab(tab||'empty');calcEmpty();calcFee();renderAttn();}
+function setTab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));document.querySelectorAll('.tool-pane').forEach(p=>p.classList.toggle('active',p.dataset.pane===t));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+
+/* Empty-Bay calc */
+const ebIds=['eb_rate','eb_hours','eb_parts','eb_days'];
+ebIds.forEach(id=>document.getElementById(id).addEventListener('input',calcEmpty));
+function calcEmpty(){
+  const rate=+document.getElementById('eb_rate').value||0,hours=+document.getElementById('eb_hours').value||0,parts=+document.getElementById('eb_parts').value||0,days=+document.getElementById('eb_days').value||0;
+  const perDay=rate*hours+parts;
+  document.getElementById('eb_day').textContent=fmtGBP(perDay);
+  document.getElementById('eb_week').textContent=fmtGBP(perDay*5);
+  document.getElementById('eb_month').textContent=fmtGBP(perDay*21);
+  document.getElementById('eb_total').textContent=fmtGBP(perDay*days);
+  LS.set('eb',{rate,hours,parts,days});
+}
+(function(){const s=LS.get('eb',null);if(s){document.getElementById('eb_rate').value=s.rate;document.getElementById('eb_hours').value=s.hours;document.getElementById('eb_parts').value=s.parts;document.getElementById('eb_days').value=s.days;}})();
+document.getElementById('eb_copy').onclick=()=>{
+  const rate=+document.getElementById('eb_rate').value||0,hours=+document.getElementById('eb_hours').value||0,parts=+document.getElementById('eb_parts').value||0,days=+document.getElementById('eb_days').value||0;
+  const perDay=rate*hours+parts;
+  const line=`Every day that bay sits empty costs you about ${fmtGBP(perDay)} — that's ${fmtGBP(perDay*5)} a week, ${fmtGBP(perDay*21)} a month. Over the ${days} days it's been open, that's roughly ${fmtGBP(perDay*days)} gone. My fee is a fraction of one month of that.`;
+  copyText(line,ok=>{if(ok)toast('Cost-of-inaction line copied');});
+};
+
+/* Fee calc */
+const feIds=['fe_salary','fe_pct','fe_start','fe_guar'];
+feIds.forEach(id=>document.getElementById(id).addEventListener('input',calcFee));
+(function(){document.getElementById('fe_start').value=new Date().toISOString().slice(0,10);const s=LS.get('fe',null);if(s){document.getElementById('fe_salary').value=s.salary;document.getElementById('fe_pct').value=s.pct;document.getElementById('fe_guar').value=s.guar;}})();
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function calcFee(){
+  const salary=+document.getElementById('fe_salary').value||0,pct=+document.getElementById('fe_pct').value||0,guar=+document.getElementById('fe_guar').value||0;
+  const startStr=document.getElementById('fe_start').value;
+  document.getElementById('fe_fee').textContent=fmtGBP(salary*pct/100);
+  if(startStr){const start=new Date(startStr+'T00:00:00');
+    document.getElementById('fe_due').textContent=fmtDate(addDays(start,7));
+    document.getElementById('fe_d7').textContent=fmtDate(addDays(start,7));
+    document.getElementById('fe_d30').textContent=fmtDate(addDays(start,30));
+    document.getElementById('fe_gend').textContent=fmtDate(addDays(start,guar*7));
+    document.getElementById('fe_d60').textContent=fmtDate(addDays(start,60));
+  }
+  LS.set('fe',{salary,pct,guar});
+}
+
+/* Needs attention */
+function renderAttn(){
+  const list=document.getElementById('attn_list');
+  list.innerHTML=attn.length?attn.map((it,i)=>`<div class="attn-item${it.done?' done':''}"><input type="checkbox" ${it.done?'checked':''} data-i="${i}"/><span>${escHTML(it.text)}</span><button class="del" data-del="${i}">×</button></div>`).join(''):`<p style="color:var(--muted);font-size:13.5px">Nothing flagged. Add the things you can't let slip today.</p>`;
+  list.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.onchange=()=>{attn[+cb.dataset.i].done=cb.checked;LS.set('attn',attn);renderAttn();});
+  list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{attn.splice(+b.dataset.del,1);LS.set('attn',attn);renderAttn();});
+}
+function addAttn(){const inp=document.getElementById('attn_input');const v=inp.value.trim();if(!v)return;attn.push({text:v,done:false});LS.set('attn',attn);inp.value='';renderAttn();}
+document.getElementById('attn_add').onclick=addAttn;
+document.getElementById('attn_input').addEventListener('keydown',e=>{if(e.key==='Enter')addAttn();});
+
+/* HELP */
+document.getElementById('helpBtn').onclick=()=>openOverlay('helpOverlay');
+
+/* ============================================================
+   GLOBAL KEYBOARD
+   ============================================================ */
+document.addEventListener('keydown',e=>{
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();return;}
+  if(e.key==='Escape'){document.querySelectorAll('.overlay.show').forEach(closeOverlay);return;}
+  if(typing)return;
+  if(e.key==='/'){e.preventDefault();searchEl.focus();}
+  else if(e.key>='1'&&e.key<='8'){const s=STAGES[+e.key-1];if(s){activeStage=s.id;LS.set('activeStage',s.id);buildChips();render();const t=document.getElementById('stage-'+s.id);if(t)t.scrollIntoView({behavior:'smooth'});}}
+  else if(e.key.toLowerCase()==='w'){openOverlay('pickerOverlay');renderPicker('start');}
+  else if(e.key.toLowerCase()==='g'){openTools('empty');}
+  else if(e.key.toLowerCase()==='t'){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');}
+  else if(e.key.toLowerCase()==='e'){toggleExpand();}
+  else if(e.key.toLowerCase()==='v'){toggleVoice();}
+  else if(e.key==='?'){openOverlay('helpOverlay');}
+});
+
+/* ============================================================
+   KPI STRIP  (manual + CSV import)
+   ============================================================ */
+const KPI_DEFS=[
+  {key:"placements",label:"Placements · MTD",prefix:"",color:"#A4E83C"},
+  {key:"fees",label:"Fees invoiced · MTD",prefix:"£",color:"#2DD8E0"},
+  {key:"pipeline",label:"Pipeline value",prefix:"£",color:"#B8F040"},
+  {key:"activity",label:"Outreach · this week",prefix:"",color:"#5BE5EC"}
+];
+let kpiVals=LS.get('kpis',{placements:0,fees:0,pipeline:0,activity:0});
+function fmtKpi(def,v){const n=Number(v)||0;return def.prefix+(def.prefix==='£'?n.toLocaleString('en-GB'):n.toLocaleString('en-GB'));}
+function renderKpis(){
+  const el=document.getElementById('kpis');
+  el.innerHTML=KPI_DEFS.map(d=>`<div class="kpi" data-k="${d.key}" style="--ico:${d.color}"><span class="k-edit">✎ edit</span><div class="k-lbl">${d.label}</div><div class="k-val">${fmtKpi(d,kpiVals[d.key])}</div></div>`).join('')
+    +`<div class="kpi action" id="kpiImport">📥 Import tracker CSV</div>`;
+  el.querySelectorAll('.kpi[data-k]').forEach(tile=>tile.onclick=()=>editKpi(tile));
+  document.getElementById('kpiImport').onclick=openCsv;
+}
+function editKpi(tile){
+  const key=tile.dataset.k,def=KPI_DEFS.find(d=>d.key===key);
+  const val=tile.querySelector('.k-val');
+  const inp=document.createElement('input');inp.type='number';inp.value=Number(kpiVals[key])||0;
+  val.replaceWith(inp);inp.focus();inp.select();
+  const save=()=>{kpiVals[key]=Number(inp.value)||0;LS.set('kpis',kpiVals);renderKpis();};
+  inp.addEventListener('blur',save);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape'){inp.value=kpiVals[key];inp.blur();}});
+}
+renderKpis();
+
+/* ---- CSV import ---- */
+const csvOverlay=document.getElementById('csvOverlay');
+let csvParsed=null;
+function openCsv(){openOverlay('csvOverlay');document.getElementById('csvMap').style.display='none';document.getElementById('csvDrop').style.display='block';}
+function parseCSV(text){
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+    else{if(c==='"')q=true;else if(c===','){row.push(cur);cur='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;if(cur!==''||row.length){row.push(cur);rows.push(row);row=[];cur='';}}else cur+=c;}
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows;
+}
+function handleCsv(file){
+  const r=new FileReader();
+  r.onload=()=>{
+    const rows=parseCSV(r.result).filter(x=>x.length>1);
+    if(rows.length<2){toast('Could not read that CSV');return;}
+    const headers=rows[0].map(h=>h.trim());const data=rows.slice(1);
+    csvParsed={headers,data};
+    document.getElementById('csvInfo').innerHTML=`Found <b>${data.length}</b> rows and <b>${headers.length}</b> columns.`;
+    const numCols=headers.map((h,i)=>({h,i})).filter(c=>data.some(r=>/[\d.]/.test((r[c.i]||'').replace(/[£$,\s]/g,''))&&!isNaN(parseFloat((r[c.i]||'').replace(/[£$,\s]/g,'')))));
+    document.getElementById('csvCol').innerHTML=numCols.map(c=>`<option value="${c.i}">${escHTML(c.h)}</option>`).join('')||`<option value="-1">— no numeric column —</option>`;
+    const kpiOpts=`<option value="">— don't set —</option>`+KPI_DEFS.map(d=>`<option value="${d.key}">${d.label}</option>`).join('');
+    document.getElementById('csvKpiCount').innerHTML=kpiOpts;document.getElementById('csvKpiCount').value='placements';
+    document.getElementById('csvKpiSum').innerHTML=kpiOpts;document.getElementById('csvKpiSum').value='fees';
+    document.getElementById('csvDrop').style.display='none';
+    document.getElementById('csvMap').style.display='block';
+  };
+  r.readAsText(file);
+}
+const csvDrop=document.getElementById('csvDrop'),csvFile=document.getElementById('csvFile');
+csvDrop.onclick=()=>csvFile.click();
+csvFile.onchange=()=>{if(csvFile.files[0])handleCsv(csvFile.files[0]);};
+['dragover','dragenter'].forEach(ev=>csvDrop.addEventListener(ev,e=>{e.preventDefault();csvDrop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>csvDrop.addEventListener(ev,e=>{e.preventDefault();csvDrop.classList.remove('over');}));
+csvDrop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)handleCsv(f);});
+document.getElementById('csvApply').onclick=()=>{
+  if(!csvParsed)return;
+  const cntKpi=document.getElementById('csvKpiCount').value;
+  if(cntKpi){kpiVals[cntKpi]=csvParsed.data.length;}
+  const sumKpi=document.getElementById('csvKpiSum').value,colI=+document.getElementById('csvCol').value;
+  if(sumKpi&&colI>=0){let sum=0;csvParsed.data.forEach(r=>{const n=parseFloat((r[colI]||'').replace(/[£$,\s]/g,''));if(!isNaN(n))sum+=n;});kpiVals[sumKpi]=Math.round(sum);}
+  LS.set('kpis',kpiVals);renderKpis();closeOverlay(csvOverlay);toast('KPIs updated from CSV');
+};
+
+/* ============================================================
+   VOICE TRIGGER  (Web Speech API — Chrome / Edge)
+   ============================================================ */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recog=null,listening=false;
+const micBtn=document.getElementById('micBtn'),voiceBanner=document.getElementById('voiceBanner'),voiceText=document.getElementById('voiceText');
+function matchSkill(said){
+  said=said.toLowerCase();let best=null,score=0;
+  allSkills.forEach(k=>{
+    let s=0;
+    k.triggers.forEach(t=>{const tt=t.toLowerCase().replace(/\[[^\]]+\]/g,'').trim();if(tt&&said.includes(tt))s+=tt.length*2;});
+    if(said.includes(k.name.toLowerCase()))s+=k.name.length*2;
+    (SYNONYMS[k.skill]||'').split(' ').forEach(w=>{if(w.length>3&&said.includes(w))s+=2;});
+    if(s>score){score=s;best=k;}
+  });
+  return score>0?best:null;
+}
+function toggleVoice(){
+  if(!SR){toast('Voice needs Chrome or Edge');return;}
+  if(listening){recog&&recog.stop();return;}
+  recog=new SR();recog.lang='en-GB';recog.interimResults=true;recog.continuous=false;
+  recog.onstart=()=>{listening=true;micBtn.classList.add('listening');voiceBanner.classList.add('show');voiceText.innerHTML='Listening… say a skill, like <b>"run my daily"</b>';};
+  recog.onresult=e=>{
+    const said=Array.from(e.results).map(r=>r[0].transcript).join(' ');
+    voiceText.innerHTML='Heard: <b>"'+escHTML(said)+'"</b>';
+    if(e.results[e.results.length-1].isFinal){
+      const k=matchSkill(said);
+      if(k){voiceText.innerHTML='Matched <b>'+k.name+'</b> — copied "'+k.triggers[0]+'"';copyText(k.triggers[0],ok=>{if(ok){pushRecent(k.skill);}});jumpToCard(k.skill);setTimeout(()=>voiceBanner.classList.remove('show'),2200);}
+      else{voiceText.innerHTML='Didn\'t catch a skill in <b>"'+escHTML(said)+'"</b> — try again';setTimeout(()=>voiceBanner.classList.remove('show'),2600);}
+    }
+  };
+  recog.onerror=ev=>{voiceText.innerHTML='Mic error: '+ev.error;setTimeout(()=>voiceBanner.classList.remove('show'),2200);};
+  recog.onend=()=>{listening=false;micBtn.classList.remove('listening');};
+  recog.start();
+}
+micBtn.onclick=toggleVoice;
+if(!SR){micBtn.title='Voice needs Chrome or Edge';micBtn.style.opacity='.5';}
+
+/* data freshness in footer */
+(function(){const v=document.getElementById('ver');v.textContent=VERSION+(DATA_DATE&&DATA_DATE!=='built-in'?' · data '+DATA_DATE:' · built-in catalogue');})();
+
+/* ============================================================
+   INIT
+   ============================================================ */
+buildChips();renderRails();render();
+</script>
+</body>
+</html>
