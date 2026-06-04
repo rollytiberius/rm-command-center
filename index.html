@@ -226,6 +226,40 @@
   .voice-banner.show{display:flex;animation:fade .3s ease}
   .voice-banner .vb-dot{width:11px;height:11px;border-radius:50%;background:var(--teal);animation:pulse 1.1s infinite}
   .voice-banner b{color:var(--teal)}
+  /* view tabs (Skills / Library) */
+  .viewtabs{display:none;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:18px;gap:4px;width:max-content}
+  .viewtab{padding:10px 18px;border:none;background:none;color:var(--muted);font-size:14.5px;font-weight:800;border-radius:10px;cursor:pointer;font-family:var(--sans);display:flex;align-items:center;gap:8px}
+  .viewtab.active{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .viewtab .vc{font-size:11px;font-weight:800;color:var(--muted);background:var(--bg);border-radius:6px;padding:2px 7px}
+  .viewtab.active .vc{color:var(--green)}
+  /* library */
+  .lib-note{background:rgba(255,107,107,.08);border:1px solid #ff6b6b;border-radius:12px;padding:13px 16px;margin-bottom:20px;font-size:13px;color:var(--body);line-height:1.5}
+  .lib-note b{color:#ff8a8a}
+  .libcat{margin-bottom:26px;animation:fade .3s ease}
+  .libcat-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .libcat-head .lh-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--ico);flex:0 0 auto}
+  .libcat-head h2{margin:0;font-size:17px;font-weight:800}
+  .libcat-head .lh-n{color:var(--muted);font-size:12.5px}
+  .docgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
+  .doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:7px;transition:.15s}
+  .doc:hover{border-color:var(--ico)}
+  .doc .d-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .doc .d-type{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:5px;background:var(--ico);color:#06120a}
+  .doc .d-priv{font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;background:rgba(255,107,107,.16);border:1px solid #ff6b6b;color:#ff8a8a}
+  .doc .d-name{font-size:14px;font-weight:700;word-break:break-word;line-height:1.35}
+  .doc .d-meta{font-size:11.5px;color:var(--muted)}
+  .doc .d-actions{display:flex;gap:7px;margin-top:3px}
+  .doc a.d-open,.doc button.d-copy{font-size:12px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--body);cursor:pointer;text-decoration:none;font-family:var(--sans)}
+  .doc a.d-open:hover{color:var(--green);border-color:var(--green-deep)}
+  .doc button.d-copy:hover{color:var(--teal);border-color:var(--teal-deep)}
+  /* prompts */
+  .promptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:13px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px 13px;display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
+  .pcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ico);opacity:.85}
+  .pcard:hover{border-color:var(--ico)}
+  .pcard .p-title{font-size:14.5px;font-weight:800;padding-left:5px}
+  .pcard .p-uses{font-size:11px;color:var(--teal);padding-left:5px;margin-top:-4px}
+  .pcard .trigger{margin-bottom:0}
   /* CSV importer */
   .drop{border:2px dashed var(--line-2);border-radius:13px;padding:26px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s;margin-bottom:14px}
   .drop:hover,.drop.over{border-color:var(--green-deep);background:var(--green-soft);color:var(--text)}
@@ -305,6 +339,12 @@
 
   <div class="voice-banner" id="voiceBanner"><span class="vb-dot"></span><span id="voiceText">Listening… say a skill, like <b>"run my daily"</b> or <b>"send the invoice"</b></span></div>
 
+  <div class="viewtabs" id="viewtabs">
+    <button class="viewtab active" data-view="skills">⚡ Skills <span class="vc" id="vcSkills">0</span></button>
+    <button class="viewtab" data-view="prompts">💬 Prompts <span class="vc" id="vcPrompts">0</span></button>
+    <button class="viewtab" data-view="library" id="tabLibrary" style="display:none">📁 Library <span class="vc" id="vcLib">0</span></button>
+  </div>
+
   <div class="toolbar">
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A4E83C" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -325,6 +365,9 @@
 
   <div id="stages"></div>
   <div class="empty" id="empty" style="display:none">No skill matches that. Try another word — or hit <span class="kbd">Esc</span> to clear.</div>
+
+  <div id="prompts" style="display:none"></div>
+  <div id="library" style="display:none"></div>
 
   <footer>
     Skills run inside Claude — this hands you the phrase. Click a card → <b>Copy</b> → paste to Claude.<br/>
@@ -446,6 +489,8 @@
     <div class="rowstat"><span>What should I do now</span><b><span class="kbd">W</span></b></div>
     <div class="rowstat"><span>Tools (calculators)</span><b><span class="kbd">G</span></b></div>
     <div class="rowstat"><span>Voice — say a skill</span><b><span class="kbd">V</span></b></div>
+    <div class="rowstat"><span>Toggle Prompts</span><b><span class="kbd">P</span></b></div>
+    <div class="rowstat"><span>Toggle Skills / Library</span><b><span class="kbd">L</span></b></div>
     <div class="rowstat"><span>Toggle light / dark</span><b><span class="kbd">T</span></b></div>
     <div class="rowstat"><span>Expand / collapse all</span><b><span class="kbd">E</span></b></div>
     <div class="rowstat"><span>Close / clear</span><b><span class="kbd">Esc</span></b></div>
@@ -456,6 +501,8 @@
 
 <!-- Live data (regenerated on demand). If missing, the built-in catalogue is used. -->
 <script src="skills-data.js" onerror="window.RM_DATA=null"></script>
+<!-- PRIVATE document library — present only on local/OneDrive copy, NEVER published. -->
+<script src="library-data.js" onerror="window.RM_LIBRARY=null"></script>
 <script>
 /* ============================================================
    BRAND ASSETS (inline SVG)
@@ -654,6 +701,132 @@ const SYNONYMS = (_ext && _ext.SYNONYMS)                          ? _ext.SYNONYM
 const DATA_DATE = (_ext && _ext.generated) ? _ext.generated : "built-in";
 
 /* ============================================================
+   PROMPTS & COMMANDS — ready-to-paste prompts for running the
+   agency, plus the generic Claude powers. Generic, non-sensitive.
+   ============================================================ */
+const PROMPTS_INLINE = [
+  { id:"bd", title:"Clients & BD", icon:"📣", color:"#2DD8E0", items:[
+    { title:"Find new garage prospects", uses:"web search", tags:"prospect lead garage area find new clients",
+      prompt:"Search the web for independent garages, MOT centres and bodyshops in [area] that look like they're growing or hiring. Give me a shortlist with the business name, owner if findable, size, and one line on why they'd need a technician — ready for outreach." },
+    { title:"Research a garage before a call", uses:"web search", tags:"prep call discovery garage research",
+      prompt:"Research [garage name] before my call — services, size, reviews, and any signs they're hiring or struggling. Give me sources and 3 things to mention on the call." },
+    { title:"Cold approach to a garage", uses:"BD Outreach skill", tags:"cold email outreach win client empty bay",
+      prompt:"Write a short cold outreach email to [garage name] about helping them hire a [role]. Lead with the cost of the empty bay in their own numbers, keep it human and in my voice, end with a soft ask for a quick call." },
+    { title:"Follow up a client gone quiet", tags:"follow up quiet chase warm reopen",
+      prompt:"A garage owner I spoke to about a [role] vacancy has gone quiet for [X] days. Write a short, warm follow-up that reopens the conversation without being pushy — in my voice." },
+    { title:"Handle a fee objection", uses:"Client Sales skill", tags:"objection price fee too high cost",
+      prompt:"A garage owner says my fee is too high for a [role] placement. Give me 3 confident ways to respond that reframe the fee against the cost of the role staying empty." },
+    { title:"Prep for a diagnostic call", uses:"Diagnostic Call skill", tags:"prep call objections empty bay",
+      prompt:"I've got a hiring call with [garage name]. Pull together what I should know, their likely objections, and the empty-bay cost angle for their size of workshop." }
+  ]},
+  { id:"cand", title:"Candidates & Sourcing", icon:"🔧", color:"#B8F040", items:[
+    { title:"Build a search for a role", uses:"Source & Screen skill", tags:"source boolean search find tech vacancy",
+      prompt:"I've got a [role] vacancy in [area] paying around [salary]. Build me boolean search strings for LinkedIn, Indeed and Google, plus a 'where to look' map of where these techs hang out." },
+    { title:"Screen a CV like a tech", tags:"screen cv candidate ability red flags",
+      prompt:"Here's a candidate's CV/notes: [paste]. Screen them the way a workshop owner would — real ability, tickets, currency, red flags — and tell me if they're worth putting forward for a [role] role." },
+    { title:"Turn phone notes into a profile", uses:"Submission Profile skill", tags:"profile submit notes screen",
+      prompt:"Here are my notes from screening [name]: [paste]. Turn them into a sharp one-page submission profile for the client — hold back the surname and contact details." },
+    { title:"Write outreach to a technician", tags:"message dm linkedin candidate nurture",
+      prompt:"Write a short, direct LinkedIn message to a [role] technician about a vacancy at a good independent garage in [area]. In my voice, no fluff, easy to say yes to a chat." },
+    { title:"Compare two candidates", tags:"compare shortlist candidate decide",
+      prompt:"I've screened two techs for [role]: Candidate A — [notes]; Candidate B — [notes]. Compare them on real ability, availability and fit, and tell me who to push to the client first and why." }
+  ]},
+  { id:"place", title:"Placements & Closing", icon:"🤝", color:"#5BE5EC", items:[
+    { title:"Plan the offer", uses:"Placement Closer skill", tags:"offer interview close broker",
+      prompt:"[garage] wants to make an offer to [candidate] for the [role] role. Walk me through brokering the offer with me as the buffer on money, and locking 7-day terms before I confirm." },
+    { title:"Steady a wobbling candidate", tags:"wobble cold feet start day save",
+      prompt:"My placed candidate for [garage] is getting cold feet before their start day. Give me a calm script to steady them and protect the placement." },
+    { title:"Confirm payment terms", tags:"terms 7 day confirm lock",
+      prompt:"Write the message to confirm 7-day payment terms with [garage] before I submit the candidate — firm but friendly, no apology." },
+    { title:"Beat a counter-offer", tags:"counter offer retention save deal",
+      prompt:"My candidate got a counter-offer from their current employer. Coach me through saving the placement and give me what to say to both sides." },
+    { title:"Debrief a lost deal", uses:"Post-Mortem skill", tags:"lost deal post mortem learn debrief",
+      prompt:"I just lost a deal: [what happened]. Run me through a quick 6-question post-mortem so I learn from it and log the failure mode." }
+  ]},
+  { id:"money", title:"Money & Admin", icon:"💷", color:"#A4E83C", items:[
+    { title:"Generate an invoice", uses:"Invoice & Collection skill", tags:"invoice bill fee start day",
+      prompt:"[candidate] starts at [garage] on [date]. Generate the placement invoice for my fee and set up the 7-day collection sequence." },
+    { title:"Chase an overdue invoice", tags:"chase overdue late payment money",
+      prompt:"[garage] is [X] days late paying the invoice for [candidate]'s placement. Write a firm, professional chase that holds my terms without apologising." },
+    { title:"Hold my terms vs 30 days", tags:"terms objection 30 day net",
+      prompt:"A client is pushing for 30-day payment terms. Give me a confident reply that holds my 7-day terms and explains why they're fair." },
+    { title:"Make sense of my week's numbers", tags:"weekly numbers kpi review summary",
+      prompt:"Here are my numbers this week: [paste / describe]. Summarise where I am, what's working, and the one thing to focus on next week." }
+  ]},
+  { id:"market", title:"Marketing & Content", icon:"🎯", color:"#2DD8E0", items:[
+    { title:"Build a month of content", uses:"Content Engine skill", tags:"content month carousel posts social ghl",
+      prompt:"Build me next month's social content batch — carousels and pull-quote posts in my brand voice, plus the GoHighLevel CSV." },
+    { title:"Write a LinkedIn post", tags:"linkedin post write topic hook",
+      prompt:"Write a LinkedIn post in my voice about [topic]. Workshop-credible, no corporate fluff, strong hook, short paragraphs, soft CTA at the end." },
+    { title:"Get a video idea / script", uses:"Video Engine skill", tags:"video script reel short film idea",
+      prompt:"Give me a short-form video idea and script about [topic] for Reels/TikTok/Shorts — hook, talking points, and a CTA, in my voice." },
+    { title:"Repurpose something I made", tags:"repurpose clip transcript content ideas",
+      prompt:"Here's a longer post / transcript: [paste]. Pull out 3 short-form post or video ideas I can make from it this week." }
+  ]},
+  { id:"research", title:"Research & Market Intel", icon:"📈", color:"#B8F040", items:[
+    { title:"Deep research on a topic", uses:"Deep Research skill", tags:"research deep report sources investigate",
+      prompt:"Do deep, multi-source research on [topic] and give me a cited report with the key findings and what it means for my agency." },
+    { title:"Salary benchmark", uses:"web search", tags:"salary benchmark pay rate market",
+      prompt:"What's the realistic going salary for a [role] in [area] right now? Give me a range with sources so I can advise clients and candidates." },
+    { title:"Local market report", tags:"market report area hiring demand shortage",
+      prompt:"Build a short market report on the [area] automotive hiring scene — demand, skills shortages, salary trends — that I can share with clients. Cite sources." },
+    { title:"Size up a competitor", tags:"competitor recruiter rival research",
+      prompt:"Research [competitor / rival recruiter] — how they position, what they charge if findable, and where I can differentiate. Sources please." }
+  ]},
+  { id:"comms", title:"Email & Comms", icon:"✉️", color:"#A8A8A8", items:[
+    { title:"Draft a reply", uses:"Gmail", tags:"email reply draft respond",
+      prompt:"Here's an email I received: [paste]. Draft a reply in my voice that [your goal]." },
+    { title:"Summarise a long thread", uses:"Gmail", tags:"summarise thread email catch up",
+      prompt:"Summarise this email thread and tell me clearly what I need to do and by when: [paste]." },
+    { title:"What in my inbox needs a reply?", uses:"Gmail", tags:"inbox triage email today",
+      prompt:"Go through my Gmail and tell me which emails actually need a reply from me today, most important first." },
+    { title:"Polish my message", tags:"polish tidy rewrite message professional",
+      prompt:"Tidy up this message so it's clear and professional but still sounds like me — don't make it corporate: [paste]." }
+  ]},
+  { id:"docs", title:"Documents & Reports", icon:"📄", color:"#5BC4D8", items:[
+    { title:"Make a Word document", uses:"Word/docx", tags:"word doc document letter create",
+      prompt:"Turn this into a clean, branded Word document I can send: [paste or describe what you need]." },
+    { title:"Build a spreadsheet", uses:"Excel/xlsx", tags:"spreadsheet excel tracker columns",
+      prompt:"Build me a spreadsheet to track [what], with columns for [list the columns] and a tidy summary tab." },
+    { title:"Create a slide deck", uses:"PowerPoint/pptx", tags:"slides deck presentation pitch",
+      prompt:"Make a short, sharp slide deck pitching [what] to [audience] — in my brand style." },
+    { title:"Make a PDF report", uses:"PDF", tags:"pdf report a4 client send",
+      prompt:"Turn this into a tidy A4 PDF report I can send to a client: [paste]." }
+  ]},
+  { id:"auto", title:"Automation & Scheduling", icon:"⏰", color:"#A4E83C", items:[
+    { title:"Schedule a recurring task", uses:"/schedule", tags:"schedule recurring cron automate routine",
+      prompt:"Set up a recurring task to [do what] every [when, e.g. weekday at 8am] and send me the result." },
+    { title:"Weekday daily-sweep reminder", uses:"/schedule", tags:"reminder daily morning sweep",
+      prompt:"Every weekday at 8am, remind me to run my daily sweep and show me what's due." },
+    { title:"Auto Monday pipeline review", uses:"/schedule + Pipeline Review", tags:"monday pipeline forecast automate weekly",
+      prompt:"Every Monday at 8am, run my pipeline review and give me the forecast and what to chase this week." },
+    { title:"Repeat a task on a loop", uses:"/loop", tags:"loop repeat poll interval watch",
+      prompt:"Keep running [task] every [interval] until I tell you to stop." }
+  ]},
+  { id:"diag", title:"Diagnostics edge", icon:"🩺", color:"#B8F040", items:[
+    { title:"Diagnose a fault", uses:"Auto Diagnostics skill", tags:"diagnose fault dtc car vehicle codiag",
+      prompt:"Let's diagnose: [reg/VIN or make/model/year] with [symptom / fault code]. Run the co-diagnostic process with me." },
+    { title:"Explain a fault code", tags:"dtc code explain cause obd",
+      prompt:"Explain fault code [code] on a [make/model/year] — likely causes, how to confirm each, in plain English." },
+    { title:"Customer diagnostic report", tags:"customer report pdf diagnostic findings",
+      prompt:"Turn my diagnostic findings into a neutral, professional A4 customer report PDF: [paste findings]." }
+  ]},
+  { id:"power", title:"Claude power moves", icon:"✨", color:"#2DD8E0", items:[
+    { title:"Search the web", uses:"web search", tags:"search web google find facts",
+      prompt:"Search the web for [query] and give me the key facts with sources." },
+    { title:"Remember something about me", uses:"memory", tags:"remember memory preference save",
+      prompt:"Remember this for next time: [fact about me, my agency, or how I like things done]." },
+    { title:"Find one of my files", uses:"Find Asset skill", tags:"find file asset where document",
+      prompt:"Find me the right file for [what you're trying to do] from my library and tell me where it is." },
+    { title:"Organise my chats", uses:"Chat Organiser skill", tags:"organise chats tidy sort conversations",
+      prompt:"Sort my Claude chats into projects and give me a filing plan." },
+    { title:"What can you help me with?", tags:"help capabilities what can you do start",
+      prompt:"What can you help me with for running my recruitment agency? Give me the best things to hand off to you." }
+  ]}
+];
+const PROMPTS = (_ext && _ext.PROMPTS && _ext.PROMPTS.length) ? _ext.PROMPTS : PROMPTS_INLINE;
+
+/* ============================================================
    STATE (localStorage)
    ============================================================ */
 const LS={get:(k,d)=>{try{const v=localStorage.getItem('rm_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('rm_'+k,JSON.stringify(v))}catch(e){}}};
@@ -805,10 +978,12 @@ function jumpToCard(skillId){
 /* ============================================================
    SEARCH + buttons
    ============================================================ */
+let view='skills';
+function renderCurrent(){ if(view==='library') renderLibrary(); else if(view==='prompts') renderPrompts(); else render(); }
 const searchEl=document.getElementById('search');
 searchEl.value=LS.get('lastSearch','');
-searchEl.addEventListener('input',()=>{LS.set('lastSearch',searchEl.value);render();});
-searchEl.addEventListener('keydown',e=>{if(e.key==='Escape'){searchEl.value='';LS.set('lastSearch','');render();searchEl.blur();}});
+searchEl.addEventListener('input',()=>{LS.set('lastSearch',searchEl.value);renderCurrent();});
+searchEl.addEventListener('keydown',e=>{if(e.key==='Escape'){searchEl.value='';LS.set('lastSearch','');renderCurrent();searchEl.blur();}});
 
 let expanded=false;
 function toggleExpand(){expanded=!expanded;document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('open',expanded);const h=c.querySelector('.expand-hint');if(h)h.textContent=expanded?'▲':'▼';});document.getElementById('expandAll').textContent=expanded?'Collapse all':'Expand all';}
@@ -940,12 +1115,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){document.querySelectorAll('.overlay.show').forEach(closeOverlay);return;}
   if(typing)return;
   if(e.key==='/'){e.preventDefault();searchEl.focus();}
-  else if(e.key>='1'&&e.key<='8'){const s=STAGES[+e.key-1];if(s){activeStage=s.id;LS.set('activeStage',s.id);buildChips();render();const t=document.getElementById('stage-'+s.id);if(t)t.scrollIntoView({behavior:'smooth'});}}
+  else if(e.key>='1'&&e.key<='8'){if(view!=='skills')setView('skills');const s=STAGES[+e.key-1];if(s){activeStage=s.id;LS.set('activeStage',s.id);buildChips();render();const t=document.getElementById('stage-'+s.id);if(t)t.scrollIntoView({behavior:'smooth'});}}
   else if(e.key.toLowerCase()==='w'){openOverlay('pickerOverlay');renderPicker('start');}
   else if(e.key.toLowerCase()==='g'){openTools('empty');}
   else if(e.key.toLowerCase()==='t'){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');}
   else if(e.key.toLowerCase()==='e'){toggleExpand();}
   else if(e.key.toLowerCase()==='v'){toggleVoice();}
+  else if(e.key.toLowerCase()==='p'){setView(view==='prompts'?'skills':'prompts');}
+  else if(e.key.toLowerCase()==='l'){if(LIB)setView(view==='library'?'skills':'library');}
   else if(e.key==='?'){openOverlay('helpOverlay');}
 });
 
@@ -1062,8 +1239,117 @@ function toggleVoice(){
 micBtn.onclick=toggleVoice;
 if(!SR){micBtn.title='Voice needs Chrome or Edge';micBtn.style.opacity='.5';}
 
+/* ============================================================
+   DOCUMENT LIBRARY  (private; loaded from library-data.js only on
+   the local/OneDrive copy — never present on the public site)
+   ============================================================ */
+const LIB = (typeof window!=='undefined' && window.RM_LIBRARY) ? window.RM_LIBRARY : null;
+const LIB_CATS = {
+  "Trackers & Contacts":{icon:"📊",color:"#ff6b6b"},
+  "Memory & Transcripts":{icon:"💬",color:"#ff6b6b"},
+  "BD & Outreach":{icon:"📣",color:"#2DD8E0"},
+  "Market Research":{icon:"📈",color:"#B8F040"},
+  "Marketing & Campaign":{icon:"🎯",color:"#A4E83C"},
+  "Brand":{icon:"🎨",color:"#5BE5EC"},
+  "Skills & Build":{icon:"🛠️",color:"#A8A8A8"},
+  "Diagnostics":{icon:"🔧",color:"#B8F040"},
+  "Social Media":{icon:"📱",color:"#2DD8E0"},
+  "Other":{icon:"📄",color:"#7A7A7A"}
+};
+function setView(v){
+  view=v;
+  document.querySelectorAll('.viewtab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  const lib=document.getElementById('library'), pr=document.getElementById('prompts');
+  const skillIds=['chips','kpis','favRail','recentRail','stages'];
+  // hide everything first
+  skillIds.forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});
+  document.getElementById('empty').style.display='none';
+  lib.style.display='none'; pr.style.display='none';
+  if(v==='library'){
+    lib.style.display='block';
+    searchEl.placeholder='Search your documents…  report · tracker · script · brand';
+    renderLibrary();
+  }else if(v==='prompts'){
+    pr.style.display='block';
+    searchEl.placeholder='Search prompts…  email · invoice · research · post · candidate';
+    renderPrompts();
+  }else{
+    ['chips','kpis','stages'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='';});
+    searchEl.placeholder='Search a skill, task or trigger…  invoice · source · content · chase';
+    render();renderRails();
+  }
+}
+
+function renderPrompts(){
+  const q=searchEl.value.trim().toLowerCase();
+  const el=document.getElementById('prompts');
+  let html=`<div class="lib-note" style="background:var(--teal-soft);border-color:var(--teal-deep);color:var(--body)">💬 Ready-to-use prompts for running the agency. Tap <b>Copy</b>, paste into Claude, fill any <span style="color:var(--teal)">[blanks]</span>, send. Or type into a [box] first to bake it in before copying.</div>`;
+  let shown=0;
+  PROMPTS.forEach(cat=>{
+    const items=cat.items.filter(p=>!q||(p.title+' '+p.prompt+' '+(p.tags||'')+' '+(p.uses||'')+' '+cat.title).toLowerCase().includes(q));
+    if(!items.length)return; shown+=items.length;
+    html+=`<div class="libcat"><div class="libcat-head"><div class="lh-ic" style="--ico:${cat.color}">${cat.icon}</div><div><h2>${escHTML(cat.title)}</h2><span class="lh-n">${items.length} prompt${items.length>1?'s':''}</span></div></div><div class="promptgrid">`;
+    items.forEach(p=>{
+      const vars=[...new Set(p.prompt.match(/\[([^\]]+)\]/g)||[])].map(v=>v.slice(1,-1));
+      const varbox=vars.length?`<div class="varbox">`+vars.map(v=>`<label>${escHTML(v)}<input data-var="${escAttr(v)}" placeholder="${escAttr(v)}…"/></label>`).join('')+`</div>`:'';
+      html+=`<div class="pcard" style="--ico:${cat.color}">
+        <div class="p-title">${escHTML(p.title)}</div>
+        ${p.uses?`<div class="p-uses">↳ uses ${escHTML(p.uses)}</div>`:''}
+        ${varbox}
+        <div class="trigger"><code>${highlightVars(p.prompt)}</code><button class="copy" data-copy="${escAttr(p.prompt)}">Copy</button></div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  el.innerHTML = shown ? html : html+`<div class="empty">No prompt matches that.</div>`;
+  el.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+    const card=b.closest('.pcard');
+    const txt=resolveTrigger(card,b.getAttribute('data-copy'));
+    copyText(txt,ok=>{if(ok){b.textContent='Copied ✓';b.classList.add('done');toast('Copied — paste it to Claude');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done');},1400);}});
+  });
+}
+function renderLibrary(){
+  if(!LIB)return;
+  const q=searchEl.value.trim().toLowerCase();
+  const lib=document.getElementById('library');
+  const personalN=LIB.docs.filter(d=>d.personal).length;
+  let html=`<div class="lib-note">🔒 This Library is <b>private</b> — it lives only on this device and is never published to the web. <b>${personalN}</b> of these files hold personal data (candidates, clients, transcripts) and are flagged <b>🔒 Private</b>. Keep those off any public channel.</div>`;
+  const docs=LIB.docs.filter(d=>!q||(d.name+' '+d.desc+' '+d.category+' '+d.project+' '+d.type).toLowerCase().includes(q));
+  if(!docs.length){lib.innerHTML=html+`<div class="empty">No document matches that.</div>`;return;}
+  const order=Object.keys(LIB_CATS);
+  const cats=[...new Set(docs.map(d=>d.category))].sort((a,b)=>(order.indexOf(a)+99*(order.indexOf(a)<0))-(order.indexOf(b)+99*(order.indexOf(b)<0)));
+  cats.forEach(cat=>{
+    const meta=LIB_CATS[cat]||{icon:'📄',color:'#7A7A7A'};
+    const items=docs.filter(d=>d.category===cat);
+    html+=`<div class="libcat"><div class="libcat-head"><div class="lh-ic" style="--ico:${meta.color}">${meta.icon}</div><div><h2>${escHTML(cat)}</h2><span class="lh-n">${items.length} file${items.length>1?'s':''}</span></div></div><div class="docgrid">`;
+    items.forEach(d=>{
+      const fileUrl='file:///'+d.path.replace(/\\/g,'/').replace(/ /g,'%20').replace(/#/g,'%23');
+      html+=`<div class="doc" style="--ico:${meta.color}">
+        <div class="d-top"><span class="d-type" style="--ico:${meta.color}">${escHTML(d.type)}</span>${d.personal?'<span class="d-priv">🔒 Private</span>':''}</div>
+        <div class="d-name">${escHTML(d.desc)}</div>
+        <div class="d-meta">${escHTML(d.project)} · ${d.sizeKB} KB · ${d.modified}</div>
+        <div class="d-actions"><a class="d-open" href="${fileUrl}" target="_blank" rel="noopener">Open</a><button class="d-copy" data-path="${escAttr(d.path)}">Copy path</button></div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  lib.innerHTML=html;
+  lib.querySelectorAll('.d-copy').forEach(b=>b.onclick=()=>copyText(b.dataset.path,ok=>{if(ok){const t=b.textContent;b.textContent='Copied ✓';toast('Path copied');setTimeout(()=>b.textContent='Copy path',1300);}}));
+}
+(function(){
+  const vt=document.getElementById('viewtabs');
+  vt.style.display='inline-flex';
+  document.getElementById('vcSkills').textContent=allSkills.length;
+  document.getElementById('vcPrompts').textContent=PROMPTS.reduce((n,c)=>n+c.items.length,0);
+  if(LIB){
+    document.getElementById('tabLibrary').style.display='';
+    document.getElementById('vcLib').textContent=LIB.count||LIB.docs.length;
+  }
+  vt.querySelectorAll('.viewtab').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+})();
+
 /* data freshness in footer */
-(function(){const v=document.getElementById('ver');v.textContent=VERSION+(DATA_DATE&&DATA_DATE!=='built-in'?' · data '+DATA_DATE:' · built-in catalogue');})();
+(function(){const v=document.getElementById('ver');v.textContent=VERSION+(DATA_DATE&&DATA_DATE!=='built-in'?' · data '+DATA_DATE:' · built-in catalogue')+(LIB?' · '+(LIB.count||LIB.docs.length)+' docs':'');})();
 
 /* ============================================================
    INIT

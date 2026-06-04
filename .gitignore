@@ -1,0 +1,5 @@
+# NEVER publish the private document library or anything containing personal data.
+library-data.js
+*.csv
+*.xlsx
+*-private*
